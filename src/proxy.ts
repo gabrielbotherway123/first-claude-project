@@ -1,7 +1,9 @@
 import { auth } from "@/auth";
 
-// Public routes that unauthenticated users may reach.
-const PUBLIC_PREFIXES = ["/sign-in", "/sign-up"];
+// Public routes that unauthenticated users may reach. /terms is public so the
+// Terms of Service & Privacy Policy can be read before signing in or agreeing.
+// (/accept-terms stays protected — it requires a signed-in user.)
+const PUBLIC_PREFIXES = ["/sign-in", "/sign-up", "/terms"];
 
 export default auth((req) => {
   const isLoggedIn = Boolean(req.auth);

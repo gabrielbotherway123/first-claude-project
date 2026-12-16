@@ -39,6 +39,7 @@ export async function POST(req: NextRequest) {
         (user?.defaultLocationPreference as UserProfile["defaultLocationPreference"]) ?? "",
       defaultAmenities: parseArr<string>(user?.defaultAmenities ?? null),
       standingRequirements: user?.standingRequirements ?? "",
+      acceptedTermsVersion: user?.termsVersion ?? null,
     };
 
     // Build itineraries from live travel APIs (no AI).

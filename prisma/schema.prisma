@@ -28,6 +28,10 @@ model User {
   defaultAmenities          String? // JSON array of preferred amenities
   standingRequirements      String?
 
+  // Legal — Terms of Service / Privacy Policy acceptance
+  termsAcceptedAt DateTime? // when the user agreed to the terms
+  termsVersion    String? // version of the terms they agreed to
+
   accounts     Account[]
   sessions     Session[]
   trips        Trip[]

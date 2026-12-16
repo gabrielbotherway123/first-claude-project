@@ -53,6 +53,7 @@ export interface UserProfile {
   defaultLocationPreference: "" | "city_centre" | "airport" | "flexible";
   defaultAmenities: string[];
   standingRequirements: string;
+  acceptedTermsVersion: string | null; // version of the terms the user agreed to, if any
 }
 
 export interface FlightDetail {

@@ -40,5 +40,6 @@ export const getCurrentProfile = cache(async (): Promise<UserProfile> => {
       (user.defaultLocationPreference as UserProfile["defaultLocationPreference"]) ?? "",
     defaultAmenities: parseJsonArray<string>(user.defaultAmenities),
     standingRequirements: user.standingRequirements ?? "",
+    acceptedTermsVersion: user.termsVersion ?? null,
   };
 });

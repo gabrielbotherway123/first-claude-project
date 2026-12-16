@@ -119,6 +119,14 @@ export function AuthForm({
             {isSignup ? "Sign in" : "Create one"}
           </Link>
         </p>
+
+        <p className="text-center text-xs text-[var(--text-dim)] mt-3">
+          By continuing you agree to our{" "}
+          <Link href="/terms" className="text-[var(--accent)] hover:underline">
+            Terms &amp; Privacy Policy
+          </Link>
+          .
+        </p>
       </motion.div>
     </main>
   );
