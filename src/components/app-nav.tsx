@@ -26,6 +26,9 @@ export function AppNav({
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const initials = (name || email).slice(0, 1).toUpperCase();
+  // The home screen is a committed-dark cinematic hero, so the nav floats over it
+  // as a dark glass pill with light type, regardless of the app's light/dark theme.
+  const isHome = pathname === "/";
 
   useEffect(() => {
     function onDoc(e: MouseEvent) {
@@ -39,12 +42,20 @@ export function AppNav({
 
   return (
     <header className="sticky top-0 z-40 px-4 sm:px-6 py-3">
-      <nav className="glass-strong rounded-2xl max-w-6xl mx-auto px-4 sm:px-5 py-2.5 flex items-center justify-between">
+      <nav
+        className={`rounded-2xl max-w-6xl mx-auto px-4 sm:px-5 py-2.5 flex items-center justify-between ${
+          isHome
+            ? "bg-[rgba(9,22,27,0.42)] backdrop-blur-xl border border-white/10"
+            : "glass-strong"
+        }`}
+      >
         <Link href="/" className="flex items-center gap-2 shrink-0">
           <span className="w-8 h-8 rounded-lg accent-gradient flex items-center justify-center text-[var(--accent-contrast)] font-bold">
             A
           </span>
-          <span className="font-semibold tracking-tight hidden sm:block">Atlas</span>
+          <span className={`font-semibold tracking-tight hidden sm:block ${isHome ? "text-white/90" : ""}`}>
+            Atlas
+          </span>
         </Link>
 
         <div className="flex items-center gap-1 sm:gap-2">
@@ -56,9 +67,13 @@ export function AppNav({
                 key={l.href}
                 href={l.href}
                 className={`relative px-3 py-1.5 rounded-lg text-sm transition-colors ${
-                  activeLink
-                    ? "text-[var(--text)]"
-                    : "text-[var(--text-muted)] hover:text-[var(--text)]"
+                  isHome
+                    ? activeLink
+                      ? "text-white"
+                      : "text-white/60 hover:text-white"
+                    : activeLink
+                      ? "text-[var(--text)]"
+                      : "text-[var(--text-muted)] hover:text-[var(--text)]"
                 }`}
               >
                 {activeLink && (

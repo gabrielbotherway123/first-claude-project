@@ -204,3 +204,35 @@ textarea.field-input {
   border-radius: 8px;
 }
 ::-webkit-scrollbar-track { background: transparent; }
+
+/* ─── Cinematic landing hero ───────────────────────────────── */
+
+/* Slow, almost-imperceptible drift on the hero photograph. */
+@keyframes heroDrift {
+  from { transform: scale(1.03); }
+  to   { transform: scale(1.11); }
+}
+.hero-drift {
+  animation: heroDrift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Flatten the inner search controls so the bar reads as a single element. */
+.hero-search .field-input {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1.4rem 0.9rem 0.5rem;
+}
+.hero-search .field-input:focus {
+  background: transparent;
+  box-shadow: none;
+}
+.hero-search .field-label {
+  left: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-drift { animation: none; }
+}

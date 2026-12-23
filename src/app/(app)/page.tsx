@@ -1,7 +1,7 @@
 import { getCurrentProfile } from "@/lib/user";
-import { TripPlanner } from "@/components/trip-planner";
+import { LandingHero } from "@/components/landing-hero";
 
 export default async function HomePage() {
   const profile = await getCurrentProfile();
-  return <TripPlanner profile={profile} />;
+  return <LandingHero profile={profile} />;
 }
