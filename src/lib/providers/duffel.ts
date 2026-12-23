@@ -8,7 +8,7 @@ import { searchDuffelOffers, duffelLiveMode, DuffelApiError } from "@/lib/duffel
 /**
  * Duffel as a flight-price source for the trip-planner chain.
  *
- * Unlike the other providers these fares are bookable inside Atlas — the
+ * Unlike the other providers these fares are bookable inside MoveExec — the
  * bookingLink points at the standalone /flights flow (pre-filled) where a
  * fresh offer is fetched and ordered, rather than at an external site.
  *

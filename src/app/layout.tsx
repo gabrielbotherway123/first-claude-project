@@ -10,7 +10,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Atlas — Private Travel",
+  title: "MoveExec — Private Travel",
   description: "Bespoke travel itineraries, planned in seconds.",
 };
 

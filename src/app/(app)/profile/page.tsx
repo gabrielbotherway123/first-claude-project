@@ -1,7 +1,7 @@
 import { getCurrentProfile } from "@/lib/user";
 import { ProfileForm } from "@/components/profile-form";
 
-export const metadata = { title: "Profile · Atlas" };
+export const metadata = { title: "Profile · MoveExec" };
 
 export default async function ProfilePage() {
   const profile = await getCurrentProfile();

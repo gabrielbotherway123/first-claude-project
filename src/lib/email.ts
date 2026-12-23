@@ -39,7 +39,7 @@ ${legs}
 
 Total paid: ${order.currency} ${order.totalAmount.toLocaleString()}
 ${order.liveMode ? "" : "\nThis is a TEST booking — no real ticket was issued and no money moved.\n"}
-Atlas · Private Travel
+MoveExec · Private Travel
 `;
 
   const legsHtml = order.flights
@@ -85,7 +85,7 @@ Atlas · Private Travel
     </tr>
     <tr>
       <td style="padding:16px;text-align:center">
-        <p style="color:#718096;font-size:12px;margin:0">Atlas · Private Travel</p>
+        <p style="color:#718096;font-size:12px;margin:0">MoveExec · Private Travel</p>
       </td>
     </tr>
   </table>
@@ -96,7 +96,7 @@ Atlas · Private Travel
     const { Resend } = await import("resend");
     const resend = new Resend(process.env.RESEND_API_KEY);
     await resend.emails.send({
-      from: "Atlas Travel <noreply@yourdomain.com>",
+      from: "MoveExec Travel <noreply@yourdomain.com>",
       to: [order.toEmail],
       subject: `Your flight is booked — ${order.pnr}`,
       html,
@@ -136,7 +136,7 @@ Check-out: ${order.checkOutDate}
 
 Total paid: ${order.currency} ${order.totalAmount.toLocaleString()}
 ${order.liveMode ? "" : "\nThis is a TEST booking — no real reservation was made and no money moved.\n"}
-Atlas · Private Travel
+MoveExec · Private Travel
 `;
 
   const html = `<!DOCTYPE html>
@@ -172,7 +172,7 @@ Atlas · Private Travel
     </tr>
     <tr>
       <td style="padding:16px;text-align:center">
-        <p style="color:#718096;font-size:12px;margin:0">Atlas · Private Travel</p>
+        <p style="color:#718096;font-size:12px;margin:0">MoveExec · Private Travel</p>
       </td>
     </tr>
   </table>
@@ -183,7 +183,7 @@ Atlas · Private Travel
     const { Resend } = await import("resend");
     const resend = new Resend(process.env.RESEND_API_KEY);
     await resend.emails.send({
-      from: "Atlas Travel <noreply@yourdomain.com>",
+      from: "MoveExec Travel <noreply@yourdomain.com>",
       to: [order.toEmail],
       subject: `Your stay is booked — ${order.reference || order.accommodationName}`,
       html,
@@ -223,9 +223,9 @@ async function sendViaResend(
   const resend = new Resend(process.env.RESEND_API_KEY);
 
   await resend.emails.send({
-    from: "Atlas Travel <noreply@yourdomain.com>",
+    from: "MoveExec Travel <noreply@yourdomain.com>",
     to: [to],
-    subject: `Your Atlas itinerary — ${reference}`,
+    subject: `Your MoveExec itinerary — ${reference}`,
     html,
     text,
   });
@@ -302,7 +302,7 @@ function buildEmailHtml(booking: BookingDetails): string {
     </tr>
     <tr>
       <td style="padding:16px;text-align:center">
-        <p style="color:#718096;font-size:12px;margin:0">Atlas · Private Travel</p>
+        <p style="color:#718096;font-size:12px;margin:0">MoveExec · Private Travel</p>
       </td>
     </tr>
   </table>

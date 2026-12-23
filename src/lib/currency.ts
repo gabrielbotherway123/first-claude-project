@@ -1,5 +1,5 @@
 // Approximate FX for DISPLAY only — units per 1 USD. Bookings still settle in the
-// provider's own currency; this just lets Atlas show one consistent currency (the
+// provider's own currency; this just lets MoveExec show one consistent currency (the
 // one the traveller selected) across the itinerary and checkout.
 const FX: Record<string, number> = {
   USD: 1,

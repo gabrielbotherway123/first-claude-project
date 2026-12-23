@@ -1,7 +1,7 @@
 import { getCurrentProfile } from "@/lib/user";
 import { FlightBooking, type FlightsPrefill } from "@/components/flight-booking";
 
-export const metadata = { title: "Book a flight · Atlas" };
+export const metadata = { title: "Book a flight · MoveExec" };
 
 function first(v: string | string[] | undefined): string {
   return Array.isArray(v) ? (v[0] ?? "") : (v ?? "");

@@ -10,8 +10,8 @@ import {
 } from "@/lib/legal";
 
 export const metadata = {
-  title: "Terms of Service & Privacy Policy · Atlas",
-  description: "The Terms of Service and Privacy Policy governing use of Atlas.",
+  title: "Terms of Service & Privacy Policy · MoveExec",
+  description: "The Terms of Service and Privacy Policy governing use of MoveExec.",
 };
 
 type Block = { p: string } | { ul: string[] };
@@ -28,7 +28,7 @@ const TERMS: Section[] = [
     title: "Agreement to these terms",
     blocks: [
       {
-        p: `These Terms of Service together with the Privacy Policy below (collectively, the "Terms") form a binding agreement between you and ${OPERATOR_NAME} ("Atlas", "we", "us", "our") and govern your access to and use of the Atlas website, applications and services (the "Service"). By creating an account, agreeing when prompted, or otherwise using the Service, you confirm that you have read, understood and accept these Terms. If you do not agree, you must not use the Service.`,
+        p: `These Terms of Service together with the Privacy Policy below (collectively, the "Terms") form a binding agreement between you and ${OPERATOR_NAME} ("MoveExec", "we", "us", "our") and govern your access to and use of the MoveExec website, applications and services (the "Service"). By creating an account, agreeing when prompted, or otherwise using the Service, you confirm that you have read, understood and accept these Terms. If you do not agree, you must not use the Service.`,
       },
       {
         p: `We may ask you to re-confirm your acceptance when we make material changes to these Terms. Your continued use after a change takes effect constitutes acceptance of the updated Terms.`,
@@ -73,7 +73,7 @@ const TERMS: Section[] = [
     title: "The nature of our service — we are an agent, not the Supplier",
     blocks: [
       {
-        p: `Atlas is a travel intermediary. We help you search for, compare and book travel products that are owned, operated and supplied by third-party Suppliers. We are not an airline, hotel, carrier or travel operator, and we do not own, operate or control any flight, accommodation or other travel product.`,
+        p: `MoveExec is a travel intermediary. We help you search for, compare and book travel products that are owned, operated and supplied by third-party Suppliers. We are not an airline, hotel, carrier or travel operator, and we do not own, operate or control any flight, accommodation or other travel product.`,
       },
       {
         p: `When you make a Booking, you enter into a separate contract directly with the relevant Supplier (or with the platform that provides the product, such as Duffel). That contract, and the applicable Supplier Terms, govern the travel product itself — including availability, performance, changes, cancellations and refunds. We act only to arrange and facilitate the Booking. Where we present prices or availability, we do so based on information provided by Suppliers, which may change at any time until a Booking is confirmed.`,
@@ -104,7 +104,7 @@ const TERMS: Section[] = [
         p: `All changes, cancellations and refunds are governed by the applicable Supplier Terms. Many fares and rates are non-refundable or carry change and cancellation penalties set by the Supplier. We do not control, and cannot guarantee, any refund, credit, change or waiver.`,
       },
       {
-        p: `Where we assist with a change or cancellation, we do so only as an agent passing your request to the Supplier; any refund is subject to the Supplier approving and remitting it. Any service fees charged by Atlas are non-refundable except where required by law.`,
+        p: `Where we assist with a change or cancellation, we do so only as an agent passing your request to the Supplier; any refund is subject to the Supplier approving and remitting it. Any service fees charged by MoveExec are non-refundable except where required by law.`,
       },
     ],
   },
@@ -114,7 +114,7 @@ const TERMS: Section[] = [
     title: "Travel disruptions and Supplier performance — exclusion of liability",
     blocks: [
       {
-        p: `To the fullest extent permitted by law, Atlas is not responsible or liable for the acts, errors, omissions, representations, warranties, breaches or negligence of any Supplier, or for any loss, injury, damage, cost or inconvenience arising from them. In particular, and without limitation, we are not responsible for:`,
+        p: `To the fullest extent permitted by law, MoveExec is not responsible or liable for the acts, errors, omissions, representations, warranties, breaches or negligence of any Supplier, or for any loss, injury, damage, cost or inconvenience arising from them. In particular, and without limitation, we are not responsible for:`,
       },
       {
         ul: [
@@ -145,7 +145,7 @@ const TERMS: Section[] = [
     title: "Acceptable use",
     blocks: [
       {
-        p: `You agree not to use the Service unlawfully or in any way that could harm Atlas, its Suppliers or other users. You must not: make speculative, false or fraudulent Bookings; use another person's payment or identity without authority; scrape, data-mine, reverse engineer, overload or interfere with the Service; resell access to the Service; or infringe any third party's rights. We may refuse, cancel or restrict access where we reasonably suspect a breach or fraud.`,
+        p: `You agree not to use the Service unlawfully or in any way that could harm MoveExec, its Suppliers or other users. You must not: make speculative, false or fraudulent Bookings; use another person's payment or identity without authority; scrape, data-mine, reverse engineer, overload or interfere with the Service; resell access to the Service; or infringe any third party's rights. We may refuse, cancel or restrict access where we reasonably suspect a breach or fraud.`,
       },
     ],
   },
@@ -154,7 +154,7 @@ const TERMS: Section[] = [
     title: "Intellectual property",
     blocks: [
       {
-        p: `The Service and its Content (excluding Supplier content and your own data) are owned by or licensed to Atlas and are protected by intellectual-property laws. We grant you a limited, non-exclusive, non-transferable, revocable licence to use the Service for your own personal, non-commercial travel-planning and booking purposes. All other rights are reserved.`,
+        p: `The Service and its Content (excluding Supplier content and your own data) are owned by or licensed to MoveExec and are protected by intellectual-property laws. We grant you a limited, non-exclusive, non-transferable, revocable licence to use the Service for your own personal, non-commercial travel-planning and booking purposes. All other rights are reserved.`,
       },
     ],
   },
@@ -173,10 +173,10 @@ const TERMS: Section[] = [
     title: "Limitation of liability",
     blocks: [
       {
-        p: `To the fullest extent permitted by law, Atlas and its operators, officers, employees and contractors will not be liable for any indirect, incidental, special, consequential, exemplary or punitive damages, or for any loss of profits, revenue, data, goodwill, or travel enjoyment, arising out of or relating to your use of (or inability to use) the Service or any Booking, whether based in contract, tort (including negligence), statute or otherwise, even if advised of the possibility of such damages.`,
+        p: `To the fullest extent permitted by law, MoveExec and its operators, officers, employees and contractors will not be liable for any indirect, incidental, special, consequential, exemplary or punitive damages, or for any loss of profits, revenue, data, goodwill, or travel enjoyment, arising out of or relating to your use of (or inability to use) the Service or any Booking, whether based in contract, tort (including negligence), statute or otherwise, even if advised of the possibility of such damages.`,
       },
       {
-        p: `To the fullest extent permitted by law, our total aggregate liability arising out of or relating to the Service and any Booking is limited to the greater of (a) the service fees (if any) actually paid by you to Atlas for the Booking giving rise to the claim, or (b) NZD $100.`,
+        p: `To the fullest extent permitted by law, our total aggregate liability arising out of or relating to the Service and any Booking is limited to the greater of (a) the service fees (if any) actually paid by you to MoveExec for the Booking giving rise to the claim, or (b) NZD $100.`,
       },
       {
         p: `Nothing in these Terms excludes or limits any liability that cannot lawfully be excluded or limited, including liability for death or personal injury caused by our negligence, for fraud, or under mandatory consumer-protection laws (see "Your consumer rights" below).`,
@@ -188,7 +188,7 @@ const TERMS: Section[] = [
     title: "Indemnification",
     blocks: [
       {
-        p: `You agree to indemnify and hold harmless Atlas and its operators from and against any claims, liabilities, damages, losses and expenses (including reasonable legal fees) arising out of or connected with your breach of these Terms, your misuse of the Service, your violation of any law or third-party right, or inaccurate information you provide.`,
+        p: `You agree to indemnify and hold harmless MoveExec and its operators from and against any claims, liabilities, damages, losses and expenses (including reasonable legal fees) arising out of or connected with your breach of these Terms, your misuse of the Service, your violation of any law or third-party right, or inaccurate information you provide.`,
       },
     ],
   },
@@ -247,7 +247,7 @@ const TERMS: Section[] = [
     title: "General",
     blocks: [
       {
-        p: `These Terms are the entire agreement between you and Atlas regarding the Service and supersede any prior agreement. If any provision is found unenforceable, the remaining provisions continue in effect. Our failure to enforce a provision is not a waiver. You may not assign these Terms without our consent; we may assign them to a successor. Headings are for convenience only.`,
+        p: `These Terms are the entire agreement between you and MoveExec regarding the Service and supersede any prior agreement. If any provision is found unenforceable, the remaining provisions continue in effect. Our failure to enforce a provision is not a waiver. You may not assign these Terms without our consent; we may assign them to a successor. Headings are for convenience only.`,
       },
     ],
   },
@@ -268,7 +268,7 @@ const PRIVACY: Section[] = [
     title: "Overview and who is responsible",
     blocks: [
       {
-        p: `This Privacy Policy explains how ${OPERATOR_NAME} ("Atlas", "we") collects, uses, shares and protects personal information when you use the Service. Atlas is the controller of the personal information processed through the Service. It forms part of the Terms.`,
+        p: `This Privacy Policy explains how ${OPERATOR_NAME} ("MoveExec", "we") collects, uses, shares and protects personal information when you use the Service. MoveExec is the controller of the personal information processed through the Service. It forms part of the Terms.`,
       },
     ],
   },
@@ -336,7 +336,7 @@ const PRIVACY: Section[] = [
     title: "International data transfers",
     blocks: [
       {
-        p: `Atlas and our service providers may process personal information in countries other than your own, including where data-protection laws differ. Where required, we rely on appropriate safeguards (such as standard contractual clauses) for such transfers.`,
+        p: `MoveExec and our service providers may process personal information in countries other than your own, including where data-protection laws differ. Where required, we rely on appropriate safeguards (such as standard contractual clauses) for such transfers.`,
       },
     ],
   },
@@ -451,7 +451,7 @@ export default function TermsPage() {
     <div className="max-w-3xl mx-auto px-4 py-10 sm:py-14">
       <div className="mb-8">
         <Link href="/" className="text-sm text-[var(--text-muted)] hover:text-[var(--text)]">
-          ← Back to Atlas
+          ← Back to MoveExec
         </Link>
       </div>
 
@@ -464,9 +464,9 @@ export default function TermsPage() {
           Effective {TERMS_EFFECTIVE_DATE} · last updated {TERMS_LAST_UPDATED} · version {TERMS_VERSION}
         </p>
         <p className="text-sm text-[var(--text-muted)] mt-4 leading-relaxed">
-          These Terms govern your use of Atlas. Please read them carefully — they include important
-          limitations on our liability and explain that Atlas is a booking agent, not the airline or
-          hotel. By using Atlas you agree to them.
+          These Terms govern your use of MoveExec. Please read them carefully — they include important
+          limitations on our liability and explain that MoveExec is a booking agent, not the airline or
+          hotel. By using MoveExec you agree to them.
         </p>
       </header>
 

@@ -2,7 +2,7 @@ import { getCurrentProfile } from "@/lib/user";
 import { duffelStaysConfigured } from "@/lib/duffel-stays";
 import { HotelBooking, type HotelCheckoutParams } from "@/components/hotel-booking";
 
-export const metadata = { title: "Book your stay · Atlas" };
+export const metadata = { title: "Book your stay · MoveExec" };
 
 function first(v: string | string[] | undefined): string {
   return Array.isArray(v) ? (v[0] ?? "") : (v ?? "");
@@ -24,7 +24,7 @@ export default async function HotelBookPage({
   const adults = Math.min(9, Math.max(1, parseInt(first(sp.adults), 10) || 1));
 
   // A specific hotel (accommodationId) OR a destination city is enough — with a
-  // city alone, Atlas searches Duffel Stays and books the best-value room.
+  // city alone, MoveExec searches Duffel Stays and books the best-value room.
   if (!city || !checkIn || !checkOut) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center">

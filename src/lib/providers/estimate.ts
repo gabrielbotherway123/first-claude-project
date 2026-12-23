@@ -4,9 +4,9 @@ import { AIRLINES, nationalCarrier, findAirline, type Airline } from "@/lib/airl
 import type { FlightOffer } from "@/lib/providers/amadeus";
 
 /**
- * Internal deep-link into Atlas's own Duffel flight search, pre-filled and set to
+ * Internal deep-link into MoveExec's own Duffel flight search, pre-filled and set to
  * auto-search. Even when the displayed price is an indicative estimate, clicking
- * through runs a live Duffel search and books inside Atlas — never a third party.
+ * through runs a live Duffel search and books inside MoveExec — never a third party.
  */
 function flightsLink(opts: {
   origin: string;

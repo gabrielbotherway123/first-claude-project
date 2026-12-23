@@ -4,7 +4,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui";
 
-export const metadata = { title: "Stay booked · Atlas" };
+export const metadata = { title: "Stay booked · MoveExec" };
 
 function money(amount: number, currency: string) {
   return `${currency} ${amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;

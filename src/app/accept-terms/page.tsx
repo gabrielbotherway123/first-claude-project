@@ -5,16 +5,16 @@ import { acceptTermsAction } from "@/app/actions/terms";
 import { TERMS_VERSION, TERMS_LAST_UPDATED } from "@/lib/legal";
 import { Button } from "@/components/ui";
 
-export const metadata = { title: "Agree to continue · Atlas" };
+export const metadata = { title: "Agree to continue · MoveExec" };
 
 const SUMMARY = [
   {
-    heading: "Atlas is a booking agent, not the airline or hotel",
+    heading: "MoveExec is a booking agent, not the airline or hotel",
     body: "We help you find and book travel supplied by third parties (airlines, hotels and their technology providers). Your booking is a contract between you and that supplier, under their fare rules and conditions.",
   },
   {
     heading: "We are not responsible for cancellations, delays or disruptions",
-    body: "Cancelled or delayed flights, schedule changes, denied boarding, overbooking, lost baggage, or any supplier service failure are the responsibility of the supplier — not Atlas. Our liability is limited to the fullest extent permitted by law.",
+    body: "Cancelled or delayed flights, schedule changes, denied boarding, overbooking, lost baggage, or any supplier service failure are the responsibility of the supplier — not MoveExec. Our liability is limited to the fullest extent permitted by law.",
   },
   {
     heading: "Prices, availability and payment",
@@ -40,11 +40,11 @@ export default async function AcceptTermsPage() {
       <div className="max-w-2xl w-full">
         <div className="text-center mb-8">
           <span className="inline-flex w-12 h-12 rounded-2xl accent-gradient items-center justify-center text-[var(--accent-contrast)] font-bold text-xl mb-5">
-            A
+            M
           </span>
           <h1 className="text-3xl font-semibold tracking-tight">Before you continue</h1>
           <p className="text-[var(--text-muted)] mt-2 max-w-md mx-auto">
-            Please review and agree to the Atlas Terms of Service and Privacy Policy to use the service.
+            Please review and agree to the MoveExec Terms of Service and Privacy Policy to use the service.
           </p>
         </div>
 
@@ -80,7 +80,7 @@ export default async function AcceptTermsPage() {
               <Link href="/terms#privacy" target="_blank" className="text-[var(--accent)] hover:underline">
                 Privacy Policy
               </Link>
-              . I understand Atlas is a booking agent and is not liable for supplier cancellations, delays or disruptions.
+              . I understand MoveExec is a booking agent and is not liable for supplier cancellations, delays or disruptions.
             </span>
           </label>
           <Button type="submit" className="w-full">

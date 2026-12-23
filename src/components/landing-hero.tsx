@@ -199,7 +199,7 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
             <div className="flex-1 min-w-0 border-t sm:border-t-0 sm:border-r border-[var(--border)]">
               <AirportSearch label="To" value={destination} onChange={setDestination} />
             </div>
-            <div className="flex-[1.15] min-w-0 border-t sm:border-t-0 sm:border-r border-[var(--border)]">
+            <div className="flex-[1.4] min-w-0 border-t sm:border-t-0 sm:border-r border-[var(--border)]">
               <DateRangePicker
                 from={from}
                 to={to}
@@ -271,7 +271,7 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
               type="button"
               onClick={search}
               aria-label="Search flights"
-              className="shrink-0 m-1.5 sm:m-1 rounded-xl accent-gradient text-[var(--accent-contrast)] h-12 sm:h-[3.1rem] px-6 sm:px-5 flex items-center justify-center gap-2 font-semibold shadow-lg hover:brightness-110 active:brightness-95 transition-all"
+              className="hero-cta shrink-0 m-1.5 sm:m-1 rounded-xl text-[var(--accent-contrast)] h-12 sm:h-[3.1rem] px-6 sm:px-5 flex items-center justify-center gap-2 font-semibold"
             >
               <span className="sm:hidden">Search</span>
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2}>

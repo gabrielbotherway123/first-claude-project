@@ -4,7 +4,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui";
 
-export const metadata = { title: "My Trips · Atlas" };
+export const metadata = { title: "My Trips · MoveExec" };
 
 export default async function TripsPage() {
   const session = await auth();
@@ -111,7 +111,7 @@ export default async function TripsPage() {
             <div>
               <h2 className="text-xl font-semibold tracking-tight">Flight bookings</h2>
               <p className="text-[var(--text-muted)] mt-1 text-sm">
-                Flights booked directly through Atlas.
+                Flights booked directly through MoveExec.
               </p>
             </div>
             <Link href="/flights">
@@ -158,7 +158,7 @@ export default async function TripsPage() {
             <div>
               <h2 className="text-xl font-semibold tracking-tight">Hotel bookings</h2>
               <p className="text-[var(--text-muted)] mt-1 text-sm">
-                Stays booked directly through Atlas.
+                Stays booked directly through MoveExec.
               </p>
             </div>
           </div>

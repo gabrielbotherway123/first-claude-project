@@ -35,7 +35,7 @@ interface PlanWithId extends TravelPlan {
   id: string;
 }
 
-/** "Book now": one press books the flight AND the hotel through Atlas/Duffel.
+/** "Book now": one press books the flight AND the hotel through MoveExec/Duffel.
  *  Pre-loads the route + destination so there's no search step — the traveller
  *  just confirms their details and pays once. */
 function bookNowUrl(trip: TripData): string {
@@ -371,14 +371,14 @@ export default function PlansPage({ params }: { params: Promise<{ tripId: string
               </div>
             </div>
 
-            {/* One press books the flight + hotel together through Atlas/Duffel. */}
+            {/* One press books the flight + hotel together through MoveExec/Duffel. */}
             {trip && config.flightsConfigured && (
               <div className="mt-6">
                 <Button onClick={() => router.push(bookNowUrl(trip))} className="w-full !py-4 text-base">
                   Book now — flights &amp; hotel
                 </Button>
                 <p className="text-center text-xs text-[var(--text-dim)] mt-2">
-                  Confirm your details once; Atlas books both and adds the trip to your Google Calendar.
+                  Confirm your details once; MoveExec books both and adds the trip to your Google Calendar.
                 </p>
               </div>
             )}

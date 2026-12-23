@@ -218,7 +218,7 @@ export function TripPlanner({ profile }: { profile: UserProfile }) {
         className="text-center mb-12"
       >
         <p className="text-xs tracking-[0.35em] uppercase text-[var(--text-dim)] mb-4">
-          Atlas
+          MoveExec
         </p>
         <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight mb-4 leading-[1.05]">
           Where to next,{" "}

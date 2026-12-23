@@ -51,10 +51,10 @@ export function AppNav({
       >
         <Link href="/" className="flex items-center gap-2 shrink-0">
           <span className="w-8 h-8 rounded-lg accent-gradient flex items-center justify-center text-[var(--accent-contrast)] font-bold">
-            A
+            M
           </span>
           <span className={`font-semibold tracking-tight hidden sm:block ${isHome ? "text-white/90" : ""}`}>
-            Atlas
+            MoveExec
           </span>
         </Link>
 

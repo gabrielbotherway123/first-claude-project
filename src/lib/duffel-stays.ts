@@ -139,7 +139,7 @@ export interface DuffelStaysBooking {
   guests: { given_name: string; family_name: string }[];
 }
 
-/* ─── Normalised search summary used by Atlas ───────────────── */
+/* ─── Normalised search summary used by MoveExec ───────────────── */
 
 export interface StaysSearchSummary {
   searchResultId: string;

@@ -151,7 +151,7 @@ export interface DuffelOrder {
   }[];
 }
 
-/* ─── Normalised offer summary used by Atlas ────────────────── */
+/* ─── Normalised offer summary used by MoveExec ────────────────── */
 
 export interface DuffelOfferSummary {
   offerId: string;

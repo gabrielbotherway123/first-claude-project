@@ -37,9 +37,9 @@ export function AuthForm({
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 mb-6">
             <span className="w-9 h-9 rounded-xl accent-gradient flex items-center justify-center text-[var(--accent-contrast)] font-bold text-lg">
-              A
+              M
             </span>
-            <span className="text-xl font-semibold tracking-tight">Atlas</span>
+            <span className="text-xl font-semibold tracking-tight">MoveExec</span>
           </Link>
           <h1 className="text-3xl font-semibold tracking-tight mb-2">
             {isSignup ? "Create your account" : "Welcome back"}

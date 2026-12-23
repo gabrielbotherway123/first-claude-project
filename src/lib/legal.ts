@@ -6,8 +6,8 @@ export const TERMS_VERSION = "2026-12-16";
 export const TERMS_EFFECTIVE_DATE = "16 December 2026";
 export const TERMS_LAST_UPDATED = "16 December 2026";
 
-// The entity that operates Atlas. Update these to your registered details.
-export const OPERATOR_NAME = "Atlas";
+// The entity that operates MoveExec. Update these to your registered details.
+export const OPERATOR_NAME = "MoveExec";
 export const GOVERNING_LAW = "New Zealand";
 
 // Placeholder contact addresses — replace with your real, monitored inboxes

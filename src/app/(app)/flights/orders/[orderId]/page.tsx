@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui";
 import { AutoCalendar } from "@/components/auto-calendar";
 
-export const metadata = { title: "Flight booked · Atlas" };
+export const metadata = { title: "Flight booked · MoveExec" };
 
 /** Google Calendar "add event" template link built from the booked flight. */
 function calendarUrl(order: {
@@ -26,7 +26,7 @@ function calendarUrl(order: {
     text: `Trip to ${order.destinationCity}`,
     dates: `${start}/${endStr}`,
     details:
-      `Atlas booking\nRoute: ${order.originCity} → ${order.destinationCity}\n` +
+      `MoveExec booking\nRoute: ${order.originCity} → ${order.destinationCity}\n` +
       `Airline: ${order.airlineName}\nReference: ${order.bookingReference || "pending"}`,
     location: order.destinationCity,
   });

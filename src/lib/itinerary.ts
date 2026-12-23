@@ -115,7 +115,7 @@ export async function buildItineraries(
       ])
     : [{ ok: false as const, error: "Scraping disabled" }, null];
 
-  // ── Flights: scraped → Duffel (bookable in Atlas) → Amadeus → estimate ──
+  // ── Flights: scraped → Duffel (bookable in MoveExec) → Amadeus → estimate ──
   const scrapeWon = flightScrape.ok && flightScrape.data.length > 0;
   const duffelP = duffelPlanSearchEnabled() && !scrapeWon
     ? duffelFlights({
@@ -139,7 +139,7 @@ export async function buildItineraries(
     flightSource = "Google Flights (scraped)";
   } else if (duffel?.ok && duffel.data.length > 0) {
     offers = duffel.data;
-    flightSource = "Duffel (bookable in Atlas)";
+    flightSource = "Duffel (bookable in MoveExec)";
   } else {
     const api = await searchFlights({
       origin,
@@ -155,7 +155,7 @@ export async function buildItineraries(
       flightSource = "Amadeus";
     } else {
       // No live source available → indicative estimate so the app still works.
-      // Every estimated fare links into Atlas's own Duffel flight search to book.
+      // Every estimated fare links into MoveExec's own Duffel flight search to book.
       offers = estimateFlights({
         origin,
         destination,
@@ -220,7 +220,7 @@ export async function buildItineraries(
     });
     if (duffel.ok && duffel.data.length > 0) {
       liveHotels = duffel.data;
-      hotelSource = "Duffel Stays (bookable in Atlas)";
+      hotelSource = "Duffel Stays (bookable in MoveExec)";
       hotelOk = true;
     }
   }
@@ -316,7 +316,7 @@ export async function buildItineraries(
 
   const unavailableShared: string[] = [];
   if (flightsEstimated)
-    unavailableShared.push("Flight prices are indicative estimates — confirm the live fare when you book in Atlas.");
+    unavailableShared.push("Flight prices are indicative estimates — confirm the live fare when you book in MoveExec.");
   if (hotelsEstimated)
     unavailableShared.push("Hotel prices are indicative — live, bookable stays are shown for supported destinations.");
   if (!hotelOk && !hotelsEstimated)

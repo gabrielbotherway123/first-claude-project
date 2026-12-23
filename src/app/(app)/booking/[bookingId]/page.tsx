@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui";
 import type { FlightDetail, HotelDetail, TransferEstimate } from "@/lib/types";
 
-export const metadata = { title: "Complete your booking · Atlas" };
+export const metadata = { title: "Complete your booking · MoveExec" };
 
 function stripCode(s: string) {
   return s.replace(/\s*\(.*\)/, "");
@@ -46,9 +46,9 @@ export default async function BookingPage({
   const outbound = flights.find((f) => !f.isReturn);
   const returnFlight = flights.find((f) => f.isReturn);
 
-  // Internal Atlas checkout links: the flight search (Duffel, pre-filled and
+  // Internal MoveExec checkout links: the flight search (Duffel, pre-filled and
   // auto-searching) and the exact hotel/room (Duffel Stays). Both book inside
-  // Atlas. The hotel link is empty for indicative-only estimates.
+  // MoveExec. The hotel link is empty for indicative-only estimates.
   const hotelCheckout = hotel.bookingLink || "";
   const flightCheckout = outbound?.bookingLink || "/flights";
 
@@ -61,11 +61,11 @@ export default async function BookingPage({
           {stripCode(booking.trip.originCity)} → {destinations.map(stripCode).join(" → ")}
         </h1>
         <p className="text-[var(--text-muted)] max-w-md mx-auto">
-          Book your flights and room directly in Atlas — powered by Duffel. Just enter your
+          Book your flights and room directly in MoveExec — powered by Duffel. Just enter your
           traveller details to complete each purchase.
         </p>
         <p className="text-xs text-[var(--text-dim)] mt-4">
-          Atlas reference <span className="font-mono">{booking.reference}</span>
+          MoveExec reference <span className="font-mono">{booking.reference}</span>
         </p>
       </div>
 
@@ -103,7 +103,7 @@ export default async function BookingPage({
           )}
         </div>
         <p className="text-xs text-[var(--text-dim)] mt-3">
-          Flights and stays are booked directly in Atlas through Duffel — no third-party
+          Flights and stays are booked directly in MoveExec through Duffel — no third-party
           redirects. Prices are confirmed live before you pay.
         </p>
       </div>
