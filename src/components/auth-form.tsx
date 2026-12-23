@@ -6,7 +6,6 @@ import { motion } from "motion/react";
 import { signIn } from "next-auth/react";
 import { signInAction, signUpAction, type AuthState } from "@/app/actions/auth";
 import { FloatingInput, GlassCard, Button } from "@/components/ui";
-import { ThemeToggle } from "@/components/theme-toggle";
 
 export function AuthForm({
   mode,
@@ -24,10 +23,6 @@ export function AuthForm({
 
   return (
     <main className="min-h-screen flex items-center justify-center px-4 py-12 relative">
-      <div className="absolute top-5 right-5">
-        <ThemeToggle />
-      </div>
-
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
@@ -39,7 +34,7 @@ export function AuthForm({
             <span className="w-9 h-9 rounded-xl accent-gradient flex items-center justify-center text-[var(--accent-contrast)] font-bold text-lg">
               M
             </span>
-            <span className="text-xl font-semibold tracking-tight">MoveExec</span>
+            <span className="font-display text-2xl tracking-tight">MoveExec</span>
           </Link>
           <h1 className="text-3xl font-semibold tracking-tight mb-2">
             {isSignup ? "Create your account" : "Welcome back"}

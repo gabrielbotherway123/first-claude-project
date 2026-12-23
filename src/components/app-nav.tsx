@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { signOut } from "next-auth/react";
-import { ThemeToggle } from "@/components/theme-toggle";
 
 const LINKS = [
   { href: "/", label: "Plan" },
@@ -53,7 +52,7 @@ export function AppNav({
           <span className="w-8 h-8 rounded-lg accent-gradient flex items-center justify-center text-[var(--accent-contrast)] font-bold">
             M
           </span>
-          <span className={`font-semibold tracking-tight hidden sm:block ${isHome ? "text-white/90" : ""}`}>
+          <span className={`font-display text-[1.35rem] leading-none tracking-tight hidden sm:block ${isHome ? "text-white/95" : "text-[var(--text)]"}`}>
             MoveExec
           </span>
         </Link>
@@ -90,7 +89,6 @@ export function AppNav({
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <ThemeToggle />
           <div className="relative" ref={menuRef}>
             <button
               onClick={() => setMenuOpen((o) => !o)}

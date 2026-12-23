@@ -64,7 +64,21 @@ function nightsBetween(a: string, b: string): number {
   return diff > 0 ? diff : 0;
 }
 
-export function TripPlanner({ profile }: { profile: UserProfile }) {
+type Seed = { destination?: string; from?: string; to?: string };
+
+// The welcome screen's where/when always wins over defaults and saved drafts, so
+// the traveller never retypes what they just entered.
+function applySeed(base: TripFormData, seed?: Seed): TripFormData {
+  if (!seed) return base;
+  const next = { ...base };
+  if (seed.destination) next.destinations = [seed.destination];
+  if (seed.from) next.departureDate = seed.from;
+  if (seed.to) next.returnDate = seed.to;
+  if (seed.from || seed.to) next.numberOfNights = nightsBetween(next.departureDate, next.returnDate);
+  return next;
+}
+
+export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Seed }) {
   const router = useRouter();
   const [step, setStep] = useState<1 | 2>(1);
   const [loading, setLoading] = useState(false);
@@ -72,16 +86,17 @@ export function TripPlanner({ profile }: { profile: UserProfile }) {
   const [draftRestored, setDraftRestored] = useState(false);
   const hydrated = useRef(false);
 
-  const [form, setForm] = useState<TripFormData>(() => buildDefaults(profile));
+  const [form, setForm] = useState<TripFormData>(() => applySeed(buildDefaults(profile), seed));
 
-  // Rehydrate from localStorage (or seed currency from locale) on mount.
+  // Rehydrate saved prefs on mount, but let the welcome's where/when win.
   useEffect(() => {
     try {
       const raw = localStorage.getItem(DRAFT_KEY);
       if (raw) {
         const saved = JSON.parse(raw);
-        setForm((prev) => ({ ...prev, ...saved }));
-        setDraftRestored(true);
+        setForm((prev) => applySeed({ ...prev, ...saved }, seed));
+        // Arriving from the welcome is a continuation, not a restored draft.
+        setDraftRestored(!seed);
       }
     } catch {
       /* ignore */
@@ -210,23 +225,19 @@ export function TripPlanner({ profile }: { profile: UserProfile }) {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12 sm:py-16">
-      {/* Hero */}
+      {/* Header — minimal, left-aligned, same cinematic world as the welcome. */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="text-center mb-12"
+        className="mb-10"
       >
-        <p className="text-xs tracking-[0.35em] uppercase text-[var(--text-dim)] mb-4">
-          MoveExec
+        <p className="text-xs tracking-[0.3em] uppercase text-[var(--text-dim)] mb-3">
+          Trip details
         </p>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight mb-4 leading-[1.05]">
-          Where to next,{" "}
-          <span className="accent-text">{profile.name?.split(" ")[0] || "traveller"}</span>?
+        <h1 className="font-display text-4xl sm:text-5xl leading-[1.02]">
+          Just the details.
         </h1>
-        <p className="text-[var(--text-muted)] max-w-md mx-auto text-lg leading-relaxed">
-          Your next trip, planned in moments.
-        </p>
       </motion.div>
 
       <AnimatePresence>

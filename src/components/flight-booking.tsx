@@ -324,8 +324,7 @@ export function FlightBooking({
     <div className="max-w-4xl mx-auto px-4 py-8">
       <div className="text-center mb-8">
         <p className="text-xs tracking-[0.3em] uppercase text-[var(--accent)] mb-2">Book direct</p>
-        <h1 className="text-3xl font-semibold tracking-tight">Flights</h1>
-        <p className="text-[var(--text-muted)] mt-2">Live fares, booked and ticketed inside MoveExec.</p>
+        <h1 className="font-display text-4xl tracking-tight">Flights</h1>
         {!liveMode && (
           <p className="inline-block mt-3 px-3 py-1 rounded-full text-xs glass text-[var(--text-muted)]">
             Test mode — bookings are real API orders but no tickets are issued and no money moves

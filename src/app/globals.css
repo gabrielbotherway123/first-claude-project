@@ -1,53 +1,31 @@
 @import "tailwindcss";
 
-/* ─── Design tokens ───────────────────────────────────────────
-   Light is the default (primary) experience. `html.dark` overrides.
-   Apple-inspired: off-whites, deep greys, one accent, soft shadows. */
+/* ─── Design tokens — ONE committed cinematic theme ───────────
+   Near-black teal base with a single warm-amber accent, applied globally so
+   every screen (welcome → details → itineraries → booking) shares the exact
+   same palette, type and depth. There is no light mode; this is the site. */
 
 :root {
-  --bg: #fbfbfd;
-  --bg-2: #f5f5f7;
-  --surface: rgba(255, 255, 255, 0.68);
-  --surface-strong: rgba(255, 255, 255, 0.86);
-  --surface-solid: #ffffff;
-  --border: rgba(0, 0, 0, 0.06);
-  --border-strong: rgba(0, 0, 0, 0.1);
-  --text: #1d1d1f;
-  --text-muted: #515154;
-  --text-dim: #86868b;
-  --accent: #9c7a36;
-  --accent-2: #836429;
-  --accent-soft: rgba(156, 122, 54, 0.1);
-  --accent-contrast: #ffffff;
-  --danger: #d93025;
-  --success: #1a9d5a;
-  --ambient-1: rgba(120, 130, 200, 0.07);
-  --ambient-2: rgba(180, 150, 120, 0.06);
-  --ambient-3: rgba(156, 122, 54, 0.05);
-  --shadow: 0 12px 44px -16px rgba(0, 0, 0, 0.16);
-}
-
-html.dark {
-  --bg: #07080f;
-  --bg-2: #0b0e1a;
-  --surface: rgba(255, 255, 255, 0.045);
-  --surface-strong: rgba(255, 255, 255, 0.07);
-  --surface-solid: #11131d;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text: #f3f4f8;
-  --text-muted: #9aa0ad;
-  --text-dim: #6b7280;
-  --accent: #e3c069;
-  --accent-2: #c9a84c;
-  --accent-soft: rgba(227, 192, 105, 0.14);
-  --accent-contrast: #0a0b12;
-  --danger: #f87171;
-  --success: #4ade80;
-  --ambient-1: rgba(79, 70, 229, 0.2);
-  --ambient-2: rgba(124, 58, 237, 0.16);
-  --ambient-3: rgba(227, 192, 105, 0.1);
-  --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  --bg: #091b20;
+  --bg-2: #0c242a;
+  --surface: rgba(240, 236, 228, 0.045);
+  --surface-strong: rgba(240, 236, 228, 0.08);
+  --surface-solid: #0e2429;
+  --border: rgba(240, 236, 228, 0.12);
+  --border-strong: rgba(240, 236, 228, 0.22);
+  --text: #f4f0e8;
+  --text-muted: #b7beba;
+  --text-dim: #7d8783;
+  --accent: #f2994a;
+  --accent-2: #e07a34;
+  --accent-soft: rgba(242, 153, 74, 0.16);
+  --accent-contrast: #0a1a1f;
+  --danger: #ef8a6a;
+  --success: #5fd0a0;
+  --ambient-1: rgba(20, 54, 60, 0.55);
+  --ambient-2: rgba(242, 153, 74, 0.05);
+  --ambient-3: rgba(8, 22, 26, 0.85);
+  --shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.6);
 }
 
 @theme inline {
@@ -57,6 +35,14 @@ html.dark {
   --color-accent: var(--accent);
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --radius-2xl: 1.25rem;
+}
+
+/* Characterful display face for the mark and the few large words. The clean
+   neutral (Inter) carries every control. */
+.font-display {
+  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
 }
 
 * {

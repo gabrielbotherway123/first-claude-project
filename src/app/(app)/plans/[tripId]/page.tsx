@@ -168,7 +168,7 @@ export default function PlansPage({ params }: { params: Promise<{ tripId: string
 
       <div className="text-center mb-8">
         <p className="text-xs tracking-[0.3em] uppercase text-[var(--accent)] mb-2">Five options</p>
-        <h1 className="text-3xl font-semibold tracking-tight">Choose your itinerary</h1>
+        <h1 className="font-display text-4xl tracking-tight">Choose your itinerary</h1>
         {trip?.airlineNote && (
           <p className="text-sm text-[var(--text-muted)] mt-3">{trip.airlineNote}</p>
         )}
@@ -394,7 +394,7 @@ export default function PlansPage({ params }: { params: Promise<{ tripId: string
       )}
 
       <div className="flex items-center justify-between gap-4">
-        <button onClick={() => router.push("/")} className="text-sm text-[var(--text-muted)] hover:text-[var(--text)]">
+        <button onClick={() => router.push("/plan")} className="text-sm text-[var(--text-muted)] hover:text-[var(--text)]">
           ← Modify requirements
         </button>
         <Button onClick={handleBook} loading={booking} disabled={!selected} variant="outline">
