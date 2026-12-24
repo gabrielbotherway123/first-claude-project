@@ -6,6 +6,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { AirportSearch } from "@/components/airport-search";
 import { DateRangePicker } from "@/components/date-range-picker";
+import { Button } from "@/components/ui";
 import { extractIata } from "@/lib/airports";
 import { HERO_BLUR } from "@/lib/hero-blur";
 import type { UserProfile } from "@/lib/types";
@@ -14,6 +15,17 @@ import type { UserProfile } from "@/lib/types";
 // visit (and anything after a completed booking) starts from a clean slate.
 const DRAFT_KEY = "mx:welcome";
 
+// The page fills out below the hero with somewhere to go — the hubs execs live
+// in. Tapping one drops it into the search and scrolls back up.
+const DESTINATIONS = [
+  { city: "London", iata: "LHR", country: "United Kingdom", note: "The standing HQ trip." },
+  { city: "New York", iata: "JFK", country: "United States", note: "Red-eye out, in by nine." },
+  { city: "Singapore", iata: "SIN", country: "Singapore", note: "The APAC hub, one stop from everywhere." },
+  { city: "Dubai", iata: "DXB", country: "United Arab Emirates", note: "Halfway to the rest of the world." },
+  { city: "Tokyo", iata: "HND", country: "Japan", note: "Close the deal in Marunouchi." },
+  { city: "Sydney", iata: "SYD", country: "Australia", note: "The southern-hemisphere swing." },
+];
+
 function greeting(): string {
   const h = new Date().getHours();
   if (h < 12) return "Good morning";
@@ -21,11 +33,6 @@ function greeting(): string {
   return "Good evening";
 }
 
-/**
- * SCREEN 1 — the welcome. The question and its two answers are written straight
- * onto a full-bleed photograph as one continuous block: no cards, no boxes. The
- * fields sit mid-screen so the airport list and calendar open into clear space.
- */
 export function LandingHero({ profile }: { profile: UserProfile }) {
   const router = useRouter();
 
@@ -71,11 +78,17 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
     setTimeout(() => router.push(`/plan?${params.toString()}`), 420);
   }
 
+  function pickDestination(d: (typeof DESTINATIONS)[number]) {
+    setDestination(`${d.city} (${d.iata})`);
+    setError("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   return (
-    <div className="relative">
-      {/* ── Full-bleed cinematic photograph + legibility scrim ── */}
-      <div className="fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute inset-0 hero-drift">
+    <motion.div animate={leaving ? { opacity: 0, y: -14 } : { opacity: 1 }} transition={{ duration: 0.4 }}>
+      {/* ── Hero: a photograph, a question, and the boxed search ── */}
+      <section className="relative min-h-[90vh] flex items-center -mt-16 pt-16 overflow-hidden">
+        <div className="absolute inset-0 hero-drift" aria-hidden="true">
           <Image
             src="/hero-tokyo.jpg"
             alt=""
@@ -87,86 +100,95 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
             className="object-cover object-center"
           />
         </div>
-        {/* Darken left + bottom where the text lives, leave the skyline breathing. */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(105deg, rgba(5,15,18,0.86) 0%, rgba(6,18,22,0.6) 38%, rgba(8,22,26,0.18) 70%, rgba(8,22,26,0.05) 100%)",
+              "linear-gradient(105deg, rgba(5,15,18,0.86) 0%, rgba(6,18,22,0.6) 40%, rgba(8,22,26,0.2) 72%, rgba(8,22,26,0.05) 100%)",
           }}
         />
         <div
           className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to top, rgba(5,15,18,0.8) 0%, rgba(6,18,22,0.2) 34%, transparent 60%)",
-          }}
+          style={{ background: "linear-gradient(to top, rgba(5,13,16,0.85) 0%, rgba(6,18,22,0.2) 38%, transparent 62%)" }}
         />
-      </div>
 
-      {/* ── Welcome — editorial content column + a precise search instrument ── */}
-      <section className="relative z-10 -mt-16 min-h-[100svh] flex flex-col justify-center px-5 sm:px-10 lg:px-16 pt-16 pb-[6vh]">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={leaving ? { opacity: 0, y: -12 } : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: leaving ? 0 : 0.08 }}
-          className="w-full max-w-3xl"
-        >
-          <p className="text-white/60 text-[clamp(0.85rem,0.95vw,1rem)] tracking-tight mb-[clamp(1rem,2vw,1.6rem)]">
-            {greeting()}{firstName ? `, ${firstName}` : ""}
-          </p>
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-10 lg:px-16">
+          <div className="max-w-3xl">
+            <p className="text-white/65 text-[clamp(0.85rem,0.95vw,1rem)] tracking-tight mb-[clamp(0.6rem,1vw,0.9rem)]">
+              {greeting()}{firstName ? `, ${firstName}` : ""}
+            </p>
+            <h1 className="font-display text-white leading-[0.92] text-[clamp(2.6rem,6vw,5rem)] mb-[clamp(1.5rem,3vw,2.25rem)]">
+              Where to{firstName ? `, ${firstName}` : ""}?
+            </h1>
 
-          {/* The search IS the headline. You type your trip into the sentence —
-              no fields, no bar, nothing floating. */}
-          <div className="hero-compose text-[clamp(2.1rem,5vw,4rem)]">
-            <span className="font-display text-white/55">I’m heading to</span>
-            <div className="mt-[0.35em] font-display text-white">
-              <AirportSearch
-                label="Destination"
-                placeholder="a city…"
-                value={destination}
-                onChange={setDestination}
-              />
-            </div>
-            <div className="mt-[0.7em] flex flex-wrap items-baseline gap-x-[0.4em] text-[0.46em]">
-              <span className="font-display text-white/55">on</span>
-              <span className="font-display text-white inline-block min-w-[6em]">
+            {/* Boxed selections — solid, readable, dropdowns open in their own panel. */}
+            <div className="search-widget flex flex-col sm:flex-row gap-3 sm:items-stretch max-w-2xl">
+              <div className="flex-1 min-w-0">
+                <AirportSearch
+                  label="Destination"
+                  placeholder="City or airport"
+                  value={destination}
+                  onChange={setDestination}
+                />
+              </div>
+              <div className="flex-1 min-w-0">
                 <DateRangePicker
                   from={from}
                   to={to}
-                  placeholder="choose your dates"
+                  placeholder="Add dates"
                   onChange={(f, t) => {
                     setFrom(f);
                     setTo(t);
                   }}
                 />
-              </span>
+              </div>
+              <Button onClick={cont} className="shrink-0 sm:self-stretch px-8">
+                Search
+              </Button>
+            </div>
+
+            <div className="mt-4 h-5">
+              <AnimatePresence>
+                {error && (
+                  <motion.p
+                    initial={{ opacity: 0, x: -6 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0 }}
+                    className="text-[0.95rem] text-[#f3b0a0]"
+                  >
+                    {error}
+                  </motion.p>
+                )}
+              </AnimatePresence>
             </div>
           </div>
-
-          <div className="mt-[clamp(2rem,4vw,3rem)] flex items-center gap-6">
-            <button
-              type="button"
-              onClick={cont}
-              className="text-[clamp(1rem,1.3vw,1.2rem)] font-medium text-[var(--accent)] hover:text-white transition-colors border-b-2 border-[var(--accent)] pb-1"
-            >
-              Find flights
-            </button>
-            <AnimatePresence>
-              {error && (
-                <motion.p
-                  initial={{ opacity: 0, x: -6 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0 }}
-                  className="text-[0.95rem] text-[#f0a090]"
-                >
-                  {error}
-                </motion.p>
-              )}
-            </AnimatePresence>
-          </div>
-        </motion.div>
+        </div>
       </section>
-    </div>
+
+      {/* ── Below the fold: somewhere to go, so the page isn't just a question ── */}
+      <section className="max-w-6xl mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-24">
+        <div className="flex items-baseline justify-between gap-4 pb-6 border-b border-[var(--border)]">
+          <h2 className="font-display text-[clamp(1.6rem,2.4vw,2.4rem)] leading-tight">Where to next</h2>
+          <p className="text-[var(--text-muted)] text-sm hidden sm:block">The hubs our travellers keep returning to.</p>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
+          {DESTINATIONS.map((d) => (
+            <button
+              key={d.iata}
+              type="button"
+              onClick={() => pickDestination(d)}
+              className="text-left border border-[var(--border)] rounded-lg p-5 hover:border-[var(--accent)] hover:bg-[var(--surface)] transition-colors group"
+            >
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="font-display text-[1.5rem] leading-none">{d.city}</p>
+                <span className="font-mono text-xs text-[var(--text-dim)] group-hover:text-[var(--accent)] transition-colors">{d.iata}</span>
+              </div>
+              <p className="text-sm text-[var(--text-dim)] mt-1.5">{d.country}</p>
+              <p className="text-sm text-[var(--text-muted)] mt-4 leading-snug">{d.note}</p>
+            </button>
+          ))}
+        </div>
+      </section>
+    </motion.div>
   );
 }
