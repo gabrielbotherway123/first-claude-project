@@ -21,19 +21,20 @@ export function useTheme() {
 }
 
 function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("light");
+  // Dark is the default world; light is an opt-in mood applied via html.light.
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
-    const stored = (localStorage.getItem("theme") as Theme | null) ?? "light";
+    const stored = (localStorage.getItem("theme") as Theme | null) ?? "dark";
     setTheme(stored);
-    document.documentElement.classList.toggle("dark", stored === "dark");
+    document.documentElement.classList.toggle("light", stored === "light");
   }, []);
 
   const toggle = useCallback(() => {
     setTheme((prev) => {
       const next = prev === "dark" ? "light" : "dark";
       localStorage.setItem("theme", next);
-      document.documentElement.classList.toggle("dark", next === "dark");
+      document.documentElement.classList.toggle("light", next === "light");
       return next;
     });
   }, []);

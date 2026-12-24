@@ -145,10 +145,10 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    "relative inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed";
+    "relative inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-[0.98rem] font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed";
   const variants = {
     primary:
-      "accent-gradient text-[var(--accent-contrast)] shadow-lg shadow-[var(--accent-soft)] hover:brightness-110",
+      "accent-gradient text-[var(--accent-contrast)] shadow-[0_12px_32px_-10px_rgba(242,153,74,0.5)] hover:brightness-110 hover:shadow-[0_16px_40px_-10px_rgba(242,153,74,0.62)]",
     ghost: "text-[var(--text-muted)] hover:text-[var(--text)]",
     outline:
       "glass border border-[var(--border-strong)] text-[var(--text)] hover:border-[var(--accent)]",

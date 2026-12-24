@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { signOut } from "next-auth/react";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const LINKS = [
   { href: "/", label: "Plan" },
@@ -57,7 +58,7 @@ export function AppNav({
           </span>
         </Link>
 
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-4 sm:gap-7">
           {LINKS.map((l) => {
             const activeLink =
               l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
@@ -65,30 +66,25 @@ export function AppNav({
               <Link
                 key={l.href}
                 href={l.href}
-                className={`relative px-3 py-1.5 rounded-lg text-sm transition-colors ${
+                data-active={activeLink}
+                className={`nav-link text-[0.95rem] ${
                   isHome
                     ? activeLink
                       ? "text-white"
-                      : "text-white/60 hover:text-white"
+                      : "text-white/65 hover:text-white"
                     : activeLink
                       ? "text-[var(--text)]"
                       : "text-[var(--text-muted)] hover:text-[var(--text)]"
                 }`}
               >
-                {activeLink && (
-                  <motion.span
-                    layoutId="nav-active"
-                    className="absolute inset-0 rounded-lg bg-[var(--accent-soft)]"
-                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                  />
-                )}
-                <span className="relative">{l.label}</span>
+                {l.label}
               </Link>
             );
           })}
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-3 sm:gap-4">
+          <ThemeToggle className={isHome ? "!bg-white/10 !border-white/20" : ""} />
           <div className="relative" ref={menuRef}>
             <button
               onClick={() => setMenuOpen((o) => !o)}

@@ -11,7 +11,9 @@ import { AirlineSelect } from "@/components/airline-select";
 import { countryFor } from "@/lib/airports";
 import type { TripFormData, UserProfile } from "@/lib/types";
 
-const DRAFT_KEY = "atlas:tripDraft";
+// Session-scoped: survives going back a step within one booking, but a new visit
+// (and anything after a completed booking) starts fresh.
+const DRAFT_KEY = "mx:tripDraft";
 
 // NZD first — it's the default currency.
 const CURRENCIES = ["NZD", "AUD", "USD", "GBP", "EUR", "CHF", "SGD", "AED", "JPY", "CAD"];
@@ -91,7 +93,7 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
   // Rehydrate saved prefs on mount, but let the welcome's where/when win.
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(DRAFT_KEY);
+      const raw = sessionStorage.getItem(DRAFT_KEY);
       if (raw) {
         const saved = JSON.parse(raw);
         setForm((prev) => applySeed({ ...prev, ...saved }, seed));
@@ -110,7 +112,7 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
     if (!hydrated.current || loading) return;
     const t = setTimeout(() => {
       try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify(form));
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify(form));
       } catch {
         /* ignore */
       }
@@ -124,7 +126,7 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
 
   function clearDraft() {
     try {
-      localStorage.removeItem(DRAFT_KEY);
+      sessionStorage.removeItem(DRAFT_KEY);
     } catch {
       /* ignore */
     }
@@ -225,21 +227,6 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12 sm:py-16">
-      {/* Header — minimal, left-aligned, same cinematic world as the welcome. */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="mb-10"
-      >
-        <p className="text-xs tracking-[0.3em] uppercase text-[var(--text-dim)] mb-3">
-          Trip details
-        </p>
-        <h1 className="font-display text-4xl sm:text-5xl leading-[1.02]">
-          Just the details.
-        </h1>
-      </motion.div>
-
       <AnimatePresence>
         {draftRestored && (
           <motion.div
@@ -264,21 +251,23 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
         )}
       </AnimatePresence>
 
-      {/* Stepper */}
-      <div className="flex items-center justify-center gap-3 mb-10">
+      {/* Progress — numbered, wordless. */}
+      <div className="flex items-center justify-center gap-2.5 mb-10">
         {([1, 2] as const).map((s) => (
-          <button key={s} onClick={() => setStep(s)} className="flex items-center gap-2 text-sm">
+          <button
+            key={s}
+            onClick={() => setStep(s)}
+            aria-label={`Step ${s}`}
+            className="flex items-center"
+          >
             <span
-              className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
+              className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
                 step === s
                   ? "accent-gradient text-[var(--accent-contrast)]"
-                  : "glass text-[var(--text-muted)]"
+                  : "glass text-[var(--text-dim)]"
               }`}
             >
               {s}
-            </span>
-            <span className={step === s ? "text-[var(--text)]" : "text-[var(--text-dim)]"}>
-              {s === 1 ? "Journey" : "Preferences"}
             </span>
           </button>
         ))}

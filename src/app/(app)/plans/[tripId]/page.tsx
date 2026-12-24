@@ -144,7 +144,7 @@ export default function PlansPage({ params }: { params: Promise<{ tripId: string
   const cur = trip?.currency ?? "GBP";
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
       {trip && (
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -166,15 +166,16 @@ export default function PlansPage({ params }: { params: Promise<{ tripId: string
         </motion.div>
       )}
 
-      <div className="text-center mb-8">
-        <p className="text-xs tracking-[0.3em] uppercase text-[var(--accent)] mb-2">Five options</p>
-        <h1 className="font-display text-4xl tracking-tight">Choose your itinerary</h1>
+      <div className="text-center mb-10 sm:mb-12">
+        <h1 className="font-display text-[clamp(2.25rem,4vw,4.25rem)] tracking-tight leading-[1.02]">
+          Choose your itinerary
+        </h1>
         {trip?.airlineNote && (
           <p className="text-sm text-[var(--text-muted)] mt-3">{trip.airlineNote}</p>
         )}
       </div>
 
-      <div className="grid lg:grid-cols-5 sm:grid-cols-2 gap-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 sm:gap-5 mb-10">
         {plans.map((plan, i) => {
           const outbound = plan.flights.find((f) => !f.isReturn);
           const isSel = selected === plan.id;
@@ -188,36 +189,62 @@ export default function PlansPage({ params }: { params: Promise<{ tripId: string
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.06 }}
-              whileHover={{ y: -4 }}
-              className={`glass-strong rounded-2xl p-4 text-left transition-all ${
-                isSel ? "ring-2 ring-[var(--accent)]" : ""
+              whileHover={{ y: -5 }}
+              className={`group glass-strong rounded-[1.25rem] p-5 sm:p-6 text-left flex flex-col min-h-[clamp(15rem,24vh,19rem)] transition-all ${
+                isSel ? "ring-2 ring-[var(--accent)]" : "ring-1 ring-transparent hover:ring-[var(--border-strong)]"
               }`}
             >
-              <div className="flex items-center justify-between mb-3">
-                <span className="w-6 h-6 rounded-full glass flex items-center justify-center text-xs font-bold accent-text">
+              <div className="flex items-center justify-between mb-4">
+                <span
+                  className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-colors ${
+                    isSel ? "accent-gradient text-[var(--accent-contrast)]" : "glass accent-text"
+                  }`}
+                >
                   {i + 1}
                 </span>
-                {isSel && <span className="text-[var(--accent)] text-xs font-bold uppercase tracking-wider">Selected</span>}
+                {hasBudget && (
+                  <span className={`text-xs font-medium ${overBudget ? "text-[var(--danger)]" : "text-[var(--success)]"}`}>
+                    {overBudget ? "Over budget" : "Within budget"}
+                  </span>
+                )}
               </div>
-              <h3 className="font-semibold text-sm mb-2 leading-tight">{plan.label}</h3>
+
+              <h3 className="font-semibold text-[1.08rem] mb-2 leading-snug">{plan.label}</h3>
               {outbound && (
-                <p className="text-xs text-[var(--text-dim)] mb-3">
+                <p className="text-xs text-[var(--text-dim)] mb-1.5">
                   {outbound.airline} · {stripCode(outbound.departure.airport)}→{stripCode(outbound.arrival.airport)}
-                  {outbound.layovers.length > 0 ? ` · ${outbound.layovers.length} stop` : ""}
+                  {outbound.layovers.length > 0 ? ` · ${outbound.layovers.length} stop` : " · non-stop"}
                 </p>
               )}
-              <p className="text-xs text-[var(--text-dim)] mb-3 truncate">
+              <p className="text-xs text-[var(--text-dim)] truncate">
                 {plan.hotel.stars}-star · {plan.hotel.name}
               </p>
-              <div className="pt-3 border-t border-[var(--border)]">
-                <p className="text-lg font-bold">
+
+              <div className="mt-auto pt-4 border-t border-[var(--border)]">
+                <p className="text-[clamp(1.5rem,2vw,2.1rem)] font-bold leading-none tracking-tight">
                   {cur} {plan.totalCost.toLocaleString()}
                 </p>
-                {hasBudget && (
-                  <p className={`text-xs ${overBudget ? "text-[var(--danger)]" : "text-[var(--success)]"}`}>
-                    {overBudget ? "Over budget" : "Within budget"}
-                  </p>
-                )}
+                <div
+                  className={`mt-3 flex items-center gap-1.5 text-sm font-semibold transition-colors ${
+                    isSel ? "text-[var(--accent)]" : "text-[var(--text-muted)] group-hover:text-[var(--accent)]"
+                  }`}
+                >
+                  {isSel ? (
+                    <>
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.6}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                      Selected
+                    </>
+                  ) : (
+                    <>
+                      Select
+                      <svg className="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </>
+                  )}
+                </div>
               </div>
             </motion.button>
           );

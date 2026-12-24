@@ -255,6 +255,14 @@ export function FlightBooking({
       });
       const data = await res.json();
       if (res.ok) {
+        // Booking confirmed — clear the in-progress trip so returning to the
+        // start begins fresh; we don't assume they'll rebook the same thing.
+        try {
+          sessionStorage.removeItem("mx:welcome");
+          sessionStorage.removeItem("mx:tripDraft");
+        } catch {
+          /* ignore */
+        }
         // Combined "Book now": the same press books the hotel too, using the lead
         // traveller as the guest. Flight is already booked, so we never block on
         // the hotel — we pass its outcome to the confirmation page.

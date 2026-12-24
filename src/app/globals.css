@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
-/* ─── Design tokens — ONE committed cinematic theme ───────────
-   Near-black teal base with a single warm-amber accent, applied globally so
-   every screen (welcome → details → itineraries → booking) shares the exact
-   same palette, type and depth. There is no light mode; this is the site. */
+/* ─── Design tokens — ONE theme, two moods ────────────────────
+   Dark is the default (the cinematic world). `html.light` is the same design in
+   a warm, premium light mood. The toggle swaps the whole site at once — every
+   screen reads from these vars, so there is never a jump between pages. */
 
 :root {
+  color-scheme: dark;
   --bg: #091b20;
   --bg-2: #0c242a;
   --surface: rgba(240, 236, 228, 0.045);
@@ -28,6 +29,32 @@
   --shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.6);
 }
 
+/* Warm, premium light mood — paper base, deep warm ink, the same amber (a touch
+   deeper so it carries on light). Applied site-wide when html.light is set. */
+html.light {
+  color-scheme: light;
+  --bg: #f4efe6;
+  --bg-2: #ebe4d7;
+  --surface: rgba(20, 28, 26, 0.035);
+  --surface-strong: rgba(255, 255, 255, 0.72);
+  --surface-solid: #ffffff;
+  --border: rgba(24, 34, 30, 0.12);
+  --border-strong: rgba(24, 34, 30, 0.2);
+  --text: #16211d;
+  --text-muted: #4c554f;
+  --text-dim: #7b847d;
+  --accent: #c2611f;
+  --accent-2: #a44e14;
+  --accent-soft: rgba(194, 97, 31, 0.1);
+  --accent-contrast: #fff8f0;
+  --danger: #c0392b;
+  --success: #1a7d53;
+  --ambient-1: rgba(214, 182, 140, 0.22);
+  --ambient-2: rgba(194, 97, 31, 0.06);
+  --ambient-3: rgba(232, 224, 210, 0.6);
+  --shadow: 0 20px 50px -24px rgba(40, 30, 20, 0.22);
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -45,12 +72,48 @@
   letter-spacing: -0.015em;
 }
 
+/* ─── Interactive nav links ───────────────────────────────────
+   A hairline that grows from the left as the cursor arrives, plus a soft lift —
+   responsive to the cursor, not a static text link. The active link keeps its
+   underline lit in amber. */
+.nav-link {
+  position: relative;
+  transition: color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.35em;
+  height: 1.5px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link:hover {
+  transform: translateY(-1px);
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+.nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+  background: var(--accent);
+  height: 2px;
+}
+
 * {
   border-color: var(--border);
 }
 
 html {
   background: var(--bg);
+  /* Fluid base: 1rem grows with the viewport, so every rem-based size — type,
+     buttons, spacing — scales up from a narrow pane to a maximised 4K screen,
+     and stays legible on mobile. */
+  font-size: clamp(16px, 0.68rem + 0.6vw, 21px);
 }
 
 body {

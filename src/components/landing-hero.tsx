@@ -10,9 +10,9 @@ import { extractIata } from "@/lib/airports";
 import { HERO_BLUR } from "@/lib/hero-blur";
 import type { UserProfile } from "@/lib/types";
 
-// Welcome remembers only what it asks for; the rest of the trip is remembered
-// separately on the details screen. (Internal key — left untouched.)
-const DRAFT_KEY = "atlas:heroSearch";
+// Session-scoped so an in-progress booking survives going back a step, but a new
+// visit (and anything after a completed booking) starts from a clean slate.
+const DRAFT_KEY = "mx:welcome";
 
 function greeting(): string {
   const h = new Date().getHours();
@@ -22,9 +22,9 @@ function greeting(): string {
 }
 
 /**
- * SCREEN 1 — the welcome. The Tokyo-at-dusk scene, the mark, and only two quiet
- * inputs: where they're going and how long. One amber action, embedded in the
- * photo, continues to the details screen (which already holds everything else).
+ * SCREEN 1 — the welcome. A full-viewport cinematic scene asking only two things:
+ * where they're going and how long. One amber action, embedded in the photo,
+ * continues to the details screen.
  */
 export function LandingHero({ profile }: { profile: UserProfile }) {
   const router = useRouter();
@@ -38,10 +38,10 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
   const hydrated = useRef(false);
   const firstName = profile.name?.trim().split(" ")[0] || "";
 
-  // Restore the traveller's previous where/when.
+  // Restore an in-progress selection (session only).
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(DRAFT_KEY);
+      const raw = sessionStorage.getItem(DRAFT_KEY);
       if (raw) {
         const s = JSON.parse(raw);
         if (s.destination) setDestination(s.destination);
@@ -57,7 +57,7 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
   useEffect(() => {
     if (!hydrated.current) return;
     try {
-      localStorage.setItem(DRAFT_KEY, JSON.stringify({ destination, from, to }));
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ destination, from, to }));
     } catch {
       /* ignore */
     }
@@ -69,7 +69,6 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
     setError("");
     setLeaving(true);
     const params = new URLSearchParams({ dest: destination, from, to });
-    // A beat so the transition feels deliberate, then on to the details.
     setTimeout(() => router.push(`/plan?${params.toString()}`), 420);
   }
 
@@ -93,33 +92,40 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to top, rgba(6,18,22,0.97) 0%, rgba(7,20,24,0.8) 26%, rgba(9,24,29,0.36) 56%, rgba(9,24,29,0.05) 100%)",
+              "linear-gradient(to top, rgba(6,18,22,0.96) 0%, rgba(7,20,24,0.72) 32%, rgba(9,24,29,0.3) 62%, rgba(9,24,29,0.08) 100%)",
           }}
         />
-        {/* A touch more weight at lower-left, where the words sit. */}
         <div
           className="absolute inset-0"
-          style={{ background: "radial-gradient(120% 90% at 12% 100%, rgba(4,13,16,0.6) 0%, transparent 55%)" }}
+          style={{ background: "radial-gradient(130% 95% at 10% 100%, rgba(4,13,16,0.6) 0%, transparent 56%)" }}
         />
       </div>
 
-      {/* ── Welcome: lower-left, asymmetric — arriving somewhere, not a form ── */}
-      <section className="relative z-10 -mt-[4.75rem] min-h-[100svh] flex flex-col justify-end items-start px-5 sm:px-10 lg:px-20 pb-[11vh] sm:pb-[15vh] pt-28">
+      {/* ── Welcome — fills the viewport top-to-bottom ── */}
+      <section className="relative z-10 -mt-[4.75rem] min-h-[100svh] flex flex-col px-5 sm:px-10 lg:px-16 pt-[4.75rem] pb-[6vh]">
+        {/* Upper zone: the giant headline grows to fill the space the nav left. */}
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          animate={leaving ? { opacity: 0, y: -14 } : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: leaving ? 0 : 0.15 }}
-          className="w-full max-w-2xl"
+          initial={{ opacity: 0, y: 24 }}
+          animate={leaving ? { opacity: 0, y: -16 } : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1], delay: leaving ? 0 : 0.1 }}
+          className="flex-1 flex flex-col justify-center"
         >
-          <p className="text-[0.7rem] sm:text-xs uppercase tracking-[0.3em] text-white/55 mb-4 sm:mb-5">
+          <p className="text-[clamp(0.7rem,0.9vw,0.95rem)] uppercase tracking-[0.32em] text-white/55 mb-[clamp(0.75rem,1.6vw,1.6rem)]">
             {greeting()}{firstName ? `, ${firstName}` : ""}
           </p>
-          <h1 className="font-display text-white text-[2.9rem] leading-[0.98] sm:text-6xl lg:text-7xl mb-7 sm:mb-9">
+          <h1 className="font-display text-white leading-[0.9] text-[clamp(3.25rem,11vw,11rem)] max-w-[14ch]">
             Where to?
           </h1>
+        </motion.div>
 
-          {/* Two inputs + one embedded action. */}
-          <div className="hero-search rounded-2xl p-1.5 flex flex-col sm:flex-row sm:items-center bg-[rgba(7,19,23,0.52)] backdrop-blur-2xl border border-white/12 shadow-[0_24px_70px_-30px_rgba(0,0,0,0.9)]">
+        {/* Lower zone: the two inputs + one embedded action. */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={leaving ? { opacity: 0, y: -10 } : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1], delay: leaving ? 0 : 0.28 }}
+          className="w-full max-w-3xl"
+        >
+          <div className="hero-search rounded-[1.4rem] p-2 flex flex-col sm:flex-row sm:items-center bg-[rgba(7,19,23,0.52)] backdrop-blur-2xl border border-white/12 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
             <div className="flex-1 min-w-0">
               <AirportSearch label="Where to" value={destination} onChange={setDestination} />
             </div>
@@ -137,7 +143,7 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
               type="button"
               onClick={cont}
               aria-label="Continue"
-              className="hero-cta shrink-0 m-1.5 sm:m-1 rounded-xl text-[var(--accent-contrast)] h-12 sm:h-[3.1rem] px-6 flex items-center justify-center gap-2 font-semibold"
+              className="hero-cta shrink-0 m-2 sm:m-1.5 rounded-xl text-[#1b1206] h-[3.4rem] px-7 flex items-center justify-center gap-2 font-semibold text-[1.02rem]"
             >
               <span>Continue</span>
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2}>
