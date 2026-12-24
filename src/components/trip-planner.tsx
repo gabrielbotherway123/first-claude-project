@@ -241,8 +241,8 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
         </div>
       </div>
 
-      <div className="relative z-10 lg:pl-[25%]">
-        <div className="mx-auto max-w-2xl px-4 py-12 sm:py-16 lg:px-10">
+      <div className="relative z-10 lg:pl-[30%]">
+        <div className="mx-auto max-w-2xl px-4 py-10 sm:py-14 lg:mx-0 lg:px-0">
       <AnimatePresence>
         {draftRestored && (
           <motion.div
@@ -268,7 +268,7 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
       </AnimatePresence>
 
       {/* Progress — numbered, wordless. */}
-      <div className="flex items-center justify-center gap-2.5 mb-10">
+      <div className="flex items-center justify-center lg:justify-start gap-2.5 mb-10">
         {([1, 2] as const).map((s) => (
           <button
             key={s}

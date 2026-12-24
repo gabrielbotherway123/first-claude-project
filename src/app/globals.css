@@ -347,7 +347,7 @@ textarea.field-input { resize: none; }
 .plan-bg-photo {
   position: absolute;
   inset: 0;
-  background: url("/hero-tokyo.jpg") center / cover no-repeat;
+  background: url("/tokyo-night.webp") center / cover no-repeat;
 }
 .plan-bg-scrim {
   position: absolute;
