@@ -120,7 +120,7 @@ export function AirlineSelect({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.14 }}
-            className="absolute z-50 mt-2 w-full glass-strong rounded-2xl overflow-hidden py-1 max-h-72 overflow-y-auto"
+            className="absolute z-50 mt-2 w-full popover rounded-2xl overflow-hidden py-1 max-h-72 overflow-y-auto"
           >
             {rows.map((row) => {
               if (row.type === "divider") {

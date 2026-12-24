@@ -3,10 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import { AirportSearch } from "@/components/airport-search";
 import { DateRangePicker } from "@/components/date-range-picker";
-import { Button } from "@/components/ui";
 import { extractIata } from "@/lib/airports";
 import { HERO_BLUR } from "@/lib/hero-blur";
 import type { UserProfile } from "@/lib/types";
@@ -15,8 +14,10 @@ import type { UserProfile } from "@/lib/types";
 // visit (and anything after a completed booking) starts from a clean slate.
 const DRAFT_KEY = "mx:welcome";
 
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
 // The page fills out below the hero with somewhere to go — the hubs execs live
-// in. Tapping one drops it into the search and scrolls back up.
+// in, as a timetable of rows. Tapping one drops it into the search.
 const DESTINATIONS = [
   { city: "London", iata: "LHR", country: "United Kingdom", note: "The standing HQ trip." },
   { city: "New York", iata: "JFK", country: "United States", note: "Red-eye out, in by nine." },
@@ -35,6 +36,7 @@ function greeting(): string {
 
 export function LandingHero({ profile }: { profile: UserProfile }) {
   const router = useRouter();
+  const rm = useReducedMotion();
 
   const [destination, setDestination] = useState("");
   const [from, setFrom] = useState("");
@@ -84,10 +86,18 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  const stagger: Variants = {
+    hidden: {},
+    show: { transition: { staggerChildren: rm ? 0 : 0.09, delayChildren: rm ? 0 : 0.12 } },
+  };
+  const rise: Variants = rm
+    ? { hidden: { opacity: 1 }, show: { opacity: 1 } }
+    : { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } };
+
   return (
     <motion.div animate={leaving ? { opacity: 0, y: -14 } : { opacity: 1 }} transition={{ duration: 0.4 }}>
-      {/* ── Hero: a photograph, a question, and the boxed search ── */}
-      <section className="relative min-h-[90vh] flex items-center -mt-16 pt-16 overflow-hidden">
+      {/* ── The scene is the structure: photograph, an amber route line, type on top ── */}
+      <section className="relative min-h-[92vh] flex items-center -mt-16 pt-16 overflow-hidden">
         <div className="absolute inset-0 hero-drift" aria-hidden="true">
           <Image
             src="/hero-tokyo.jpg"
@@ -104,88 +114,131 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(105deg, rgba(5,15,18,0.86) 0%, rgba(6,18,22,0.6) 40%, rgba(8,22,26,0.2) 72%, rgba(8,22,26,0.05) 100%)",
+              "linear-gradient(100deg, rgba(5,13,16,0.9) 0%, rgba(6,16,20,0.62) 38%, rgba(8,20,24,0.22) 72%, rgba(8,20,24,0.05) 100%)",
           }}
         />
         <div
           className="absolute inset-0"
-          style={{ background: "linear-gradient(to top, rgba(5,13,16,0.85) 0%, rgba(6,18,22,0.2) 38%, transparent 62%)" }}
+          style={{ background: "linear-gradient(to top, rgba(5,12,15,0.88) 0%, rgba(6,16,20,0.2) 40%, transparent 64%)" }}
         />
 
-        <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-10 lg:px-16">
-          <div className="max-w-3xl">
-            <p className="text-white/65 text-[clamp(0.85rem,0.95vw,1rem)] tracking-tight mb-[clamp(0.6rem,1vw,0.9rem)]">
-              {greeting()}{firstName ? `, ${firstName}` : ""}
-            </p>
-            <h1 className="font-display text-white leading-[0.92] text-[clamp(2.6rem,6vw,5rem)] mb-[clamp(1.5rem,3vw,2.25rem)]">
-              Where to{firstName ? `, ${firstName}` : ""}?
-            </h1>
+        {/* A faint amber arc — the trip drawn across the world. Decorative only. */}
+        <svg
+          className="route-arc absolute inset-0 w-full h-full pointer-events-none z-[1]"
+          viewBox="0 0 1200 600"
+          fill="none"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M90 500 C 360 380, 720 320, 1120 140"
+            stroke="var(--accent)"
+            strokeWidth="1.6"
+            strokeOpacity="0.5"
+            strokeDasharray={1250}
+            strokeDashoffset={1250}
+          />
+          <circle cx="90" cy="500" r="4.5" fill="var(--accent)" fillOpacity="0.85" />
+          <circle cx="1120" cy="140" r="4.5" fill="var(--accent)" fillOpacity="0.85" />
+          <circle cx="1120" cy="140" r="11" fill="none" stroke="var(--accent)" strokeOpacity="0.4" />
+        </svg>
 
-            {/* Boxed selections — solid, readable, dropdowns open in their own panel. */}
-            <div className="search-widget flex flex-col sm:flex-row gap-3 sm:items-stretch max-w-2xl">
+        <div className="grain absolute inset-0 pointer-events-none z-[1]" aria-hidden="true" />
+
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          animate="show"
+          className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-10 lg:px-16"
+        >
+          <div className="max-w-3xl">
+            <motion.p variants={rise} className="text-white/65 text-[clamp(0.85rem,0.95vw,1rem)] mb-[clamp(0.9rem,1.6vw,1.4rem)]">
+              {greeting()}{firstName ? `, ${firstName}` : ""}
+            </motion.p>
+            <motion.h1
+              variants={rise}
+              className="font-display text-white leading-[0.9] tracking-[-0.02em] text-[clamp(3.4rem,9vw,7.5rem)]"
+            >
+              Where to?
+            </motion.h1>
+
+            {/* Selections: big type on a thin underline — no boxes. */}
+            <motion.div
+              variants={rise}
+              className="hero-field mt-[clamp(2rem,4vw,3.25rem)] flex flex-col sm:flex-row sm:items-end gap-x-14 gap-y-9 text-[clamp(1.5rem,3.4vw,2.5rem)]"
+            >
               <div className="flex-1 min-w-0">
-                <AirportSearch
-                  label="Destination"
-                  placeholder="City or airport"
-                  value={destination}
-                  onChange={setDestination}
-                />
+                <AirportSearch label="Destination" placeholder="a city" value={destination} onChange={setDestination} />
               </div>
-              <div className="flex-1 min-w-0">
+              <div className="flex-1 min-w-0 sm:max-w-[16rem]">
                 <DateRangePicker
                   from={from}
                   to={to}
-                  placeholder="Add dates"
+                  placeholder="when?"
                   onChange={(f, t) => {
                     setFrom(f);
                     setTo(t);
                   }}
                 />
               </div>
-              <Button onClick={cont} className="shrink-0 sm:self-stretch px-8">
-                Search
-              </Button>
-            </div>
+            </motion.div>
 
-            <div className="mt-4 h-5">
-              <AnimatePresence>
-                {error && (
-                  <motion.p
-                    initial={{ opacity: 0, x: -6 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="text-[0.95rem] text-[#f3b0a0]"
-                  >
-                    {error}
-                  </motion.p>
-                )}
-              </AnimatePresence>
-            </div>
+            <motion.div variants={rise} className="mt-[clamp(2rem,4vw,3rem)]">
+              <button
+                onClick={cont}
+                className="hero-go font-display text-[clamp(1.5rem,2.8vw,2.1rem)] leading-none text-white hover:text-[var(--accent)] focus-visible:text-[var(--accent)] transition-colors outline-none pb-1"
+              >
+                Find flights
+              </button>
+              <div className="mt-3 h-5">
+                <AnimatePresence>
+                  {error && (
+                    <motion.p
+                      initial={{ opacity: 0, x: -6 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0 }}
+                      className="text-[0.95rem] text-[#f3b0a0]"
+                    >
+                      {error}
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              </div>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
       </section>
 
-      {/* ── Below the fold: somewhere to go, so the page isn't just a question ── */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-24">
-        <div className="flex items-baseline justify-between gap-4 pb-6 border-b border-[var(--border)]">
-          <h2 className="font-display text-[clamp(1.6rem,2.4vw,2.4rem)] leading-tight">Where to next</h2>
-          <p className="text-[var(--text-muted)] text-sm hidden sm:block">The hubs our travellers keep returning to.</p>
+      {/* ── A timetable of hubs — hairline rows, no cards ── */}
+      <section className="max-w-6xl mx-auto px-5 sm:px-10 lg:px-16 py-20 sm:py-28">
+        <div className="flex items-baseline justify-between gap-4 pb-6 border-b border-[var(--border-strong)]">
+          <h2 className="font-display text-[clamp(1.6rem,2.6vw,2.6rem)] leading-tight tracking-[-0.01em]">Where to next</h2>
+          <p className="text-[var(--text-muted)] text-sm hidden sm:block">Hubs our travellers keep returning to.</p>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
-          {DESTINATIONS.map((d) => (
-            <button
+        <div>
+          {DESTINATIONS.map((d, i) => (
+            <motion.button
               key={d.iata}
               type="button"
               onClick={() => pickDestination(d)}
-              className="text-left border border-[var(--border)] rounded-lg p-5 hover:border-[var(--accent)] hover:bg-[var(--surface)] transition-colors group"
+              {...(rm
+                ? {}
+                : {
+                    initial: { opacity: 0, y: 14 },
+                    whileInView: { opacity: 1, y: 0 },
+                    viewport: { once: true, margin: "-8%" },
+                    transition: { duration: 0.5, ease: EASE, delay: (i % 6) * 0.05 },
+                  })}
+              className="group w-full grid grid-cols-[1fr_auto] sm:grid-cols-[14rem_1fr_auto] items-baseline gap-x-8 gap-y-1 py-5 sm:py-6 text-left border-t border-[var(--border)] transition-colors"
             >
-              <div className="flex items-baseline justify-between gap-2">
-                <p className="font-display text-[1.5rem] leading-none">{d.city}</p>
-                <span className="font-mono text-xs text-[var(--text-dim)] group-hover:text-[var(--accent)] transition-colors">{d.iata}</span>
-              </div>
-              <p className="text-sm text-[var(--text-dim)] mt-1.5">{d.country}</p>
-              <p className="text-sm text-[var(--text-muted)] mt-4 leading-snug">{d.note}</p>
-            </button>
+              <span className="font-display text-[clamp(1.5rem,2vw,1.95rem)] leading-none text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
+                {d.city}
+              </span>
+              <span className="hidden sm:block text-[var(--text-muted)] text-sm">{d.note}</span>
+              <span className="justify-self-end font-mono text-xs tracking-[0.12em] text-[var(--text-dim)] group-hover:text-[var(--accent)] transition-colors">
+                {d.country.toUpperCase()} · {d.iata}
+              </span>
+            </motion.button>
           ))}
         </div>
       </section>

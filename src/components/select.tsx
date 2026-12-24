@@ -163,7 +163,7 @@ export function Select({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.14 }}
-            className="absolute z-50 mt-2 w-full glass-strong rounded-2xl overflow-hidden py-1 max-h-72 overflow-y-auto outline-none"
+            className="absolute z-50 mt-2 w-full popover rounded-2xl overflow-hidden py-1 max-h-72 overflow-y-auto outline-none"
           >
             {options.map((o, i) => {
               const isSel = o.value === value;

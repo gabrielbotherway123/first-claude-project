@@ -253,22 +253,67 @@ textarea.field-input { resize: none; }
   will-change: transform;
 }
 
-/* First-page search — here the selections ARE solid boxes (floating is gone
-   elsewhere, but a search wants defined fields). Readable in both themes; the
-   dropdown opens in its own solid panel above everything, never bleeding through. */
-.search-widget .field-input {
-  background: var(--surface-solid);
-  border: 1px solid var(--border-strong);
-  border-radius: 0.5rem;
-  padding: 1.55rem 0.9rem 0.55rem;
-  color: var(--text);
-  font-size: 1rem;
+/* First-page search — big, confident type on a thin underline, set straight on the
+   scene. Size contrast carries the hierarchy, not boxes. The menus it opens stay
+   solid (.popover), so options never read through onto the photo behind them. */
+.hero-field .field-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.32);
+  border-radius: 0;
+  box-shadow: none;
+  color: #fff;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  font-size: inherit;
+  padding: 1.1rem 0.05em 0.16em;
 }
-.search-widget .field-input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+.hero-field .field-input::placeholder { color: rgba(255, 255, 255, 0.42); font-style: italic; }
+.hero-field .field-input:focus { border-bottom-color: var(--accent); }
+.hero-field .field-label {
+  top: 0;
+  left: 0.05em;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.6);
 }
-.search-widget .field-label { left: 0.9rem; }
+.hero-field svg { display: none; }
+.hero-field button.field-input { justify-content: flex-start; }
+.hero-field button.field-input > span:last-child { display: none; }
+
+/* The search action reads as a sentence that lights up, not a box. */
+.hero-go { position: relative; }
+.hero-go::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.1em;
+  height: 2px;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0.34);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-go:hover::after, .hero-go:focus-visible::after { transform: scaleX(1); }
+
+/* Quiet film grain on the dark scene — barely there, never a texture you notice. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+}
+
+/* The amber route line draws itself across the scene once, then rests. The dash
+   length is set as an SVG attribute on the path; this only animates it to full. */
+@keyframes routeDraw { to { stroke-dashoffset: 0; } }
+.route-arc path {
+  animation: routeDraw 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+}
+
+::selection { background: var(--accent); color: var(--accent-contrast); }
 
 /* Primary action over the photograph — a solid brass block, precise edges. */
 .hero-cta {
@@ -285,4 +330,5 @@ textarea.field-input { resize: none; }
 @media (prefers-reduced-motion: reduce) {
   .hero-drift { animation: none; }
   .fade-in-up { animation: none; }
+  .route-arc path { animation: none; stroke-dashoffset: 0; }
 }
