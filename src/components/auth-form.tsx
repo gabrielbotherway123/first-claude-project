@@ -33,13 +33,15 @@ export function AuthForm({
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-[0.55]"
+          className="object-cover object-center"
         />
+        {/* Light radial scrim: photo stays clearly visible, just muted enough
+            behind the centred form for the text to read. */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(135% 110% at 50% 48%, color-mix(in srgb, var(--bg) 88%, transparent) 0%, color-mix(in srgb, var(--bg) 72%, transparent) 55%, color-mix(in srgb, var(--bg) 58%, transparent) 100%)",
+              "radial-gradient(120% 95% at 50% 46%, color-mix(in srgb, var(--bg) 60%, transparent) 0%, color-mix(in srgb, var(--bg) 34%, transparent) 46%, color-mix(in srgb, var(--bg) 12%, transparent) 100%)",
           }}
         />
       </div>
