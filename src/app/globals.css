@@ -118,9 +118,10 @@ html.light {
 
 html {
   background: var(--bg);
-  /* Gentle fluid base. Capped low so a wide desktop browser renders close to
-     the narrow preview — the UI shouldn't balloon just because the window is big. */
-  font-size: clamp(16px, 0.97rem + 0.07vw, 16.5px);
+  /* Respect the browser's default (16px for most) and the user's own font-size
+     setting. No viewport scaling, so the UI stays the same size whether the
+     window is narrow or wide — it never balloons on a large monitor. */
+  font-size: 100%;
 }
 
 body {
