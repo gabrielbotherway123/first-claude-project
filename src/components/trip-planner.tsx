@@ -237,7 +237,7 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
         <div className="plan-bg-scrim" />
         <div className="plan-bg-headline">
           <h2 className="font-display">Where to next{firstName ? `, ${firstName}` : ""}?</h2>
-          <p>Private flights &amp; stays, arranged in one press.</p>
+          <p>Flights &amp; stays, arranged in one press.</p>
         </div>
       </div>
 
