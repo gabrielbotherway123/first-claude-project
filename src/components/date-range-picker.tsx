@@ -105,7 +105,6 @@ export function DateRangePicker({
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
         className="field-input peer text-left flex items-center justify-between w-full"
-        style={{ paddingTop: "1.45rem", paddingBottom: "0.5rem" }}
       >
         <span className={label ? "" : placeholder ? "opacity-55" : "text-transparent"}>
           {label || placeholder || "."}
@@ -119,19 +118,7 @@ export function DateRangePicker({
           </svg>
         </span>
       </button>
-      <span
-        className="field-label"
-        style={{
-          top: "0.42rem",
-          fontSize: "0.68rem",
-          letterSpacing: "0.04em",
-          textTransform: "uppercase",
-          color: "var(--accent)",
-          fontWeight: 600,
-        }}
-      >
-        Travel dates
-      </span>
+      <span className="field-label">Travel dates</span>
 
       <AnimatePresence>
         {open && (

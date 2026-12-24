@@ -122,12 +122,13 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
             Flights, stays and transfers — arranged in one move.
           </p>
 
-          {/* Precise search instrument: borderless segments in one solid panel. */}
-          <div className="hero-panel max-w-2xl bg-[var(--surface-solid)] border border-[var(--border-strong)] rounded-lg shadow-[var(--shadow)] flex flex-col sm:flex-row sm:items-stretch">
-            <div className="flex-1 min-w-0 border-b sm:border-b-0 sm:border-r border-[var(--border)]">
+          {/* One integrated search bar, fused into the scene — not a floating card.
+              Labelled cells share a single dark surface, divided by hairlines. */}
+          <div className="hero-panel w-full max-w-3xl bg-[rgba(12,15,21,0.9)] backdrop-blur-xl border border-white/15 rounded-lg shadow-[0_26px_64px_-26px_rgba(0,0,0,0.7)] flex flex-col sm:flex-row sm:items-stretch">
+            <div className="flex-1 min-w-0 border-b sm:border-b-0 sm:border-r border-white/10">
               <AirportSearch
                 label="Destination"
-                placeholder="Where to?"
+                placeholder="City or airport"
                 value={destination}
                 onChange={setDestination}
               />
@@ -136,7 +137,7 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
               <DateRangePicker
                 from={from}
                 to={to}
-                placeholder="Dates"
+                placeholder="Add dates"
                 onChange={(f, t) => {
                   setFrom(f);
                   setTo(t);
@@ -146,7 +147,7 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
             <button
               type="button"
               onClick={cont}
-              className="hero-cta shrink-0 flex items-center justify-center gap-2 px-7 py-4 sm:py-0 font-semibold text-[0.95rem] rounded-b-lg sm:rounded-b-none sm:rounded-r-[0.4rem]"
+              className="hero-cta shrink-0 flex items-center justify-center gap-2 px-8 py-4 sm:py-0 font-semibold text-[0.95rem] rounded-b-lg sm:rounded-b-none sm:rounded-r-[0.4rem]"
             >
               Search
             </button>

@@ -75,23 +75,11 @@ export const FloatingSelect = forwardRef<HTMLSelectElement, SelectProps>(
           ref={ref}
           id={inputId}
           className="field-input appearance-none cursor-pointer pr-9"
-          style={{ paddingTop: "1.45rem", paddingBottom: "0.5rem" }}
           {...props}
         >
           {children}
         </select>
-        <label
-          htmlFor={inputId}
-          className="field-label"
-          style={{
-            top: "0.45rem",
-            fontSize: "0.66rem",
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            color: "var(--text-dim)",
-            fontWeight: 600,
-          }}
-        >
+        <label htmlFor={inputId} className="field-label">
           {label}
         </label>
         <svg
