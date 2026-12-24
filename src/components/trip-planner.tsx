@@ -225,8 +225,23 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
 
   if (loading) return <PlanningScreen />;
 
+  // Greet by first name when we have one; "Where to next?" otherwise.
+  const firstName = (profile.name || "").trim().split(/\s+/)[0] || "";
+
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12 sm:py-16">
+    <>
+      {/* Split-screen backdrop: destination photo left, dissolving into the solid
+          page colour under the form. Desktop only (hidden below lg via CSS). */}
+      <div aria-hidden className="plan-bg">
+        <div className="plan-bg-photo" />
+        <div className="plan-bg-scrim" />
+        <div className="plan-bg-headline">
+          <h2 className="font-display">Where to next{firstName ? `, ${firstName}` : ""}?</h2>
+          <p>Private flights &amp; stays, arranged in one press.</p>
+        </div>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-2xl px-4 py-12 sm:py-16 lg:mx-0 lg:ml-auto lg:mr-[7vw] lg:max-w-xl lg:px-0">
       <AnimatePresence>
         {draftRestored && (
           <motion.div
@@ -526,7 +541,8 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+      </div>
+    </>
   );
 }
 

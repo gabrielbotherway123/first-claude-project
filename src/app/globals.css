@@ -337,6 +337,53 @@ textarea.field-input { resize: none; }
 .hero-cta:hover { filter: brightness(1.06); }
 .hero-cta:active { transform: translateY(1px); }
 
+/* ─── Plan form — split-screen backdrop (desktop only) ───────────
+   The destination photo fills the left; a horizontal scrim dissolves it into
+   the page colour by the midline, so the form on the right sits on a fully
+   solid surface. Theme-aware — the scrim is built from var(--bg), so the
+   light/dark toggle re-skins it. Hidden below lg, where the form stacks
+   full-width on the plain background. */
+.plan-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.plan-bg-photo {
+  position: absolute;
+  inset: 0;
+  background: url("/hero-tokyo.jpg") center / cover no-repeat;
+}
+.plan-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--bg) 0%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 0%, transparent) 18%,
+    color-mix(in srgb, var(--bg) 45%, transparent) 35%,
+    color-mix(in srgb, var(--bg) 88%, transparent) 46%,
+    var(--bg) 52%,
+    var(--bg) 100%
+  );
+}
+.plan-bg-headline {
+  position: absolute;
+  left: clamp(28px, 4vw, 60px);
+  bottom: 56px;
+  max-width: 19rem;
+  color: #fff;
+}
+.plan-bg-headline h2 {
+  font-size: 2.4rem;
+  line-height: 1.04;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.55);
+}
+.plan-bg-headline p {
+  margin-top: 0.7rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7);
+}
+@media (max-width: 1023px) {
+  .plan-bg { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-drift { animation: none; }
   .fade-in-up { animation: none; }
