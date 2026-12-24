@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "motion/react";
 import { signIn } from "next-auth/react";
 import { signInAction, signUpAction, type AuthState } from "@/app/actions/auth";
@@ -22,12 +23,31 @@ export function AuthForm({
   );
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-4 py-12 relative">
+    <main className="min-h-screen flex items-center justify-center px-4 py-12 relative overflow-hidden">
+      {/* A quiet skyline behind the form — present, not overbearing. The scrim is
+          built from the theme's own background, so it stays subtle in light and dark. */}
+      <div className="absolute inset-0 z-0" aria-hidden="true">
+        <Image
+          src="/skyline-login.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-[0.55]"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(135% 110% at 50% 48%, color-mix(in srgb, var(--bg) 88%, transparent) 0%, color-mix(in srgb, var(--bg) 72%, transparent) 55%, color-mix(in srgb, var(--bg) 58%, transparent) 100%)",
+          }}
+        />
+      </div>
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-md"
+        className="relative z-10 w-full max-w-md"
       >
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 mb-6">
