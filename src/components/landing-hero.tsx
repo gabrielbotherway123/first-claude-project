@@ -104,26 +104,30 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
         />
       </div>
 
-      {/* ── Welcome — one block, centred so the pickers open below ── */}
-      <section className="relative z-10 -mt-[4.75rem] min-h-[100svh] flex flex-col justify-center px-5 sm:px-10 lg:px-16 pt-[4.75rem] pb-[6vh]">
+      {/* ── Welcome — editorial content column + a precise search instrument ── */}
+      <section className="relative z-10 -mt-16 min-h-[100svh] flex flex-col justify-center px-5 sm:px-10 lg:px-16 pt-16 pb-[6vh]">
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          animate={leaving ? { opacity: 0, y: -14 } : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: leaving ? 0 : 0.08 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={leaving ? { opacity: 0, y: -12 } : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: leaving ? 0 : 0.08 }}
           className="w-full max-w-3xl"
         >
-          <p className="font-display italic text-white/75 text-[clamp(0.95rem,1vw,1.2rem)] mb-[clamp(0.5rem,0.9vw,0.8rem)]">
-            {greeting()}{firstName ? `, ${firstName}` : ""}.
+          <p className="text-white/65 text-[clamp(0.85rem,0.95vw,1rem)] tracking-tight mb-[clamp(0.6rem,1vw,0.9rem)]">
+            {greeting()}{firstName ? `, ${firstName}` : ""}
           </p>
-          <h1 className="font-display text-white leading-[0.92] text-[clamp(2.6rem,6vw,5.25rem)] mb-[clamp(1.5rem,3.5vw,2.75rem)]">
+          <h1 className="font-display text-white leading-[0.9] text-[clamp(2.6rem,6vw,5.5rem)] mb-[clamp(0.9rem,1.6vw,1.4rem)]">
             Where to?
           </h1>
+          <p className="text-white/55 text-[clamp(0.95rem,1.1vw,1.2rem)] max-w-md mb-[clamp(1.75rem,3.5vw,2.75rem)]">
+            Flights, stays and transfers — arranged in one move.
+          </p>
 
-          <div className="hero-ask flex flex-col sm:flex-row sm:items-end gap-7 sm:gap-10 max-w-2xl">
-            <div className="flex-1 min-w-0">
+          {/* Precise search instrument: borderless segments in one solid panel. */}
+          <div className="hero-panel max-w-2xl bg-[var(--surface-solid)] border border-[var(--border-strong)] rounded-lg shadow-[var(--shadow)] flex flex-col sm:flex-row sm:items-stretch">
+            <div className="flex-1 min-w-0 border-b sm:border-b-0 sm:border-r border-[var(--border)]">
               <AirportSearch
-                label="Where to"
-                placeholder="Your destination"
+                label="Destination"
+                placeholder="Where to?"
                 value={destination}
                 onChange={setDestination}
               />
@@ -132,30 +136,30 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
               <DateRangePicker
                 from={from}
                 to={to}
-                placeholder="Your dates"
+                placeholder="Dates"
                 onChange={(f, t) => {
                   setFrom(f);
                   setTo(t);
                 }}
               />
             </div>
-          </div>
-
-          <div className="mt-[clamp(1.5rem,3vw,2.25rem)] flex items-center gap-5">
             <button
               type="button"
               onClick={cont}
-              className="hero-cta rounded-xl text-[#1b1206] h-[clamp(2.85rem,3vw,3.25rem)] px-[clamp(1.6rem,2vw,2.2rem)] flex items-center font-semibold text-[clamp(0.95rem,1vw,1.05rem)]"
+              className="hero-cta shrink-0 flex items-center justify-center gap-2 px-7 py-4 sm:py-0 font-semibold text-[0.95rem] rounded-b-lg sm:rounded-b-none sm:rounded-r-[0.4rem]"
             >
-              Continue
+              Search
             </button>
+          </div>
+
+          <div className="mt-4 h-5">
             <AnimatePresence>
               {error && (
                 <motion.p
                   initial={{ opacity: 0, x: -6 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0 }}
-                  className="text-[0.95rem] text-[#f3b0a0]"
+                  className="text-[0.9rem] text-[#f0a090]"
                 >
                   {error}
                 </motion.p>

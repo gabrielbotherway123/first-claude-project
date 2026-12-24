@@ -1,58 +1,67 @@
 @import "tailwindcss";
 
-/* ─── Design tokens — ONE theme, two moods ────────────────────
-   Dark is the default (the cinematic world). `html.light` is the same design in
-   a warm, premium light mood. The toggle swaps the whole site at once — every
-   screen reads from these vars, so there is never a jump between pages. */
+/* ─────────────────────────────────────────────────────────────
+   EXECUTIVE ATLAS — design tokens
+   One system, two moods. Dark is cool graphite ink; light is a crisp
+   architectural off-white. A single brass accent, used sparingly as a precise
+   highlight. Every surface reads from these vars, so the toggle re-skins the
+   whole site with no jump between pages.
+   ───────────────────────────────────────────────────────────── */
 
 :root {
   color-scheme: dark;
-  --bg: #091b20;
-  --bg-2: #0c242a;
-  --surface: rgba(240, 236, 228, 0.045);
-  --surface-strong: rgba(240, 236, 228, 0.08);
-  --surface-solid: #0e2429;
-  --border: rgba(240, 236, 228, 0.12);
-  --border-strong: rgba(240, 236, 228, 0.22);
-  --text: #f4f0e8;
-  --text-muted: #b7beba;
-  --text-dim: #7d8783;
-  --accent: #f2994a;
-  --accent-2: #e07a34;
-  --accent-soft: rgba(242, 153, 74, 0.16);
-  --accent-contrast: #0a1a1f;
-  --danger: #ef8a6a;
-  --success: #5fd0a0;
-  --ambient-1: rgba(20, 54, 60, 0.55);
-  --ambient-2: rgba(242, 153, 74, 0.05);
-  --ambient-3: rgba(8, 22, 26, 0.85);
-  --shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.6);
+  --bg: #0b0d12;
+  --bg-2: #0f131a;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-strong: rgba(255, 255, 255, 0.055);
+  --surface-solid: #14181f;
+  --surface-raised: #171c24;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --text: #f3f4f6;
+  --text-muted: #a7adb7;
+  --text-dim: #6b7079;
+  --accent: #d6a34e;          /* brass / gold */
+  --accent-2: #b9812f;
+  --accent-soft: rgba(214, 163, 78, 0.14);
+  --accent-line: rgba(214, 163, 78, 0.5);
+  --accent-contrast: #0b0d12; /* ink text on the brass */
+  --danger: #e5705f;
+  --success: #49c08a;
+  --ambient-1: rgba(32, 40, 54, 0.6);
+  --ambient-2: rgba(214, 163, 78, 0.05);
+  --ambient-3: rgba(7, 9, 13, 0.9);
+  --shadow: 0 18px 48px -24px rgba(0, 0, 0, 0.7);
+  --shadow-sm: 0 6px 20px -12px rgba(0, 0, 0, 0.6);
 }
 
-/* Warm, premium light mood — paper base, deep warm ink, the same amber (a touch
-   deeper so it carries on light). Applied site-wide when html.light is set. */
+/* Crisp architectural light — cool paper, ink text, a deeper bronze so the
+   accent still reads on white. */
 html.light {
   color-scheme: light;
-  --bg: #f4efe6;
-  --bg-2: #ebe4d7;
-  --surface: rgba(20, 28, 26, 0.035);
-  --surface-strong: rgba(255, 255, 255, 0.72);
+  --bg: #f5f5f3;
+  --bg-2: #ececea;
+  --surface: rgba(17, 19, 23, 0.028);
+  --surface-strong: #ffffff;
   --surface-solid: #ffffff;
-  --border: rgba(24, 34, 30, 0.12);
-  --border-strong: rgba(24, 34, 30, 0.2);
-  --text: #16211d;
-  --text-muted: #4c554f;
-  --text-dim: #7b847d;
-  --accent: #c2611f;
-  --accent-2: #a44e14;
-  --accent-soft: rgba(194, 97, 31, 0.1);
-  --accent-contrast: #fff8f0;
-  --danger: #c0392b;
-  --success: #1a7d53;
-  --ambient-1: rgba(214, 182, 140, 0.22);
-  --ambient-2: rgba(194, 97, 31, 0.06);
-  --ambient-3: rgba(232, 224, 210, 0.6);
-  --shadow: 0 20px 50px -24px rgba(40, 30, 20, 0.22);
+  --surface-raised: #ffffff;
+  --border: rgba(17, 19, 23, 0.11);
+  --border-strong: rgba(17, 19, 23, 0.18);
+  --text: #14161a;
+  --text-muted: #51555c;
+  --text-dim: #868a90;
+  --accent: #9c6410;          /* deep bronze — AA on white */
+  --accent-2: #7f5110;
+  --accent-soft: rgba(156, 100, 16, 0.09);
+  --accent-line: rgba(156, 100, 16, 0.45);
+  --accent-contrast: #fffdf8;
+  --danger: #be3626;
+  --success: #15724b;
+  --ambient-1: rgba(214, 199, 170, 0.22);
+  --ambient-2: rgba(156, 100, 16, 0.05);
+  --ambient-3: rgba(234, 232, 226, 0.6);
+  --shadow: 0 20px 48px -28px rgba(30, 28, 22, 0.28);
+  --shadow-sm: 0 8px 22px -16px rgba(30, 28, 22, 0.22);
 }
 
 @theme inline {
@@ -61,48 +70,43 @@ html.light {
   --color-text: var(--text);
   --color-accent: var(--accent);
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --radius-2xl: 1.25rem;
+
+  /* Sharper radius scale — flat, precise, executive. Re-skins every
+     rounded-* utility across the app at once (rounded-full is unaffected). */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.3125rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.75rem;
 }
 
-/* Characterful display face for the mark and the few large words. The clean
-   neutral (Inter) carries every control. */
+/* Editorial display face — used big and tight for the mark and headlines. */
 .font-display {
   font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
   font-weight: 400;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
-/* ─── Interactive nav links ───────────────────────────────────
-   A hairline that grows from the left as the cursor arrives, plus a soft lift —
-   responsive to the cursor, not a static text link. The active link keeps its
-   underline lit in amber. */
+/* ─── Navigation links — precise underline, no lift ───────────── */
 .nav-link {
   position: relative;
-  transition: color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.2s ease;
 }
 .nav-link::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: -0.35em;
+  bottom: -0.45em;
   height: 1.5px;
   width: 100%;
-  background: currentColor;
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.nav-link:hover {
-  transform: translateY(-1px);
-}
-.nav-link:hover::after {
-  transform: scaleX(1);
-}
-.nav-link[data-active="true"]::after {
-  transform: scaleX(1);
-  background: var(--accent);
-  height: 2px;
-}
+.nav-link:hover::after { transform: scaleX(1); }
+.nav-link[data-active="true"]::after { transform: scaleX(1); }
 
 * {
   border-color: var(--border);
@@ -110,9 +114,7 @@ html.light {
 
 html {
   background: var(--bg);
-  /* Fluid base: 1rem grows a little with the viewport so the UI doesn't look lost
-     on a large monitor — but only modestly (max ~17.5px), not the oversized jump
-     the first pass had. Mobile stays at a comfortable 16px. */
+  /* Modest fluid base so the UI doesn't look lost on a large monitor. */
   font-size: clamp(16px, 0.95rem + 0.14vw, 17.5px);
 }
 
@@ -122,40 +124,50 @@ body {
   font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
-  letter-spacing: -0.014em;
+  letter-spacing: -0.012em;
   transition: background 0.5s ease, color 0.3s ease;
 }
 
-/* Faint ambient backdrop — kept very subtle for the Apple feel */
+/* Very faint ambient wash — neutral, almost imperceptible. */
 .ambient-bg {
   position: fixed;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(60% 50% at 15% 0%, var(--ambient-1), transparent 60%),
-    radial-gradient(50% 50% at 90% 8%, var(--ambient-2), transparent 55%),
-    radial-gradient(70% 60% at 50% 110%, var(--ambient-3), transparent 60%),
+    radial-gradient(55% 45% at 12% 0%, var(--ambient-1), transparent 60%),
+    radial-gradient(45% 45% at 92% 6%, var(--ambient-2), transparent 55%),
+    radial-gradient(70% 55% at 50% 112%, var(--ambient-3), transparent 60%),
     var(--bg);
   background-attachment: fixed;
 }
 
-/* ─── Glass surfaces (shadows over hard borders) ───────────── */
+/* ─── Surfaces — flat, hairline-bounded, restrained shadow ────── */
 
 .glass {
   background: var(--surface);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid var(--border);
-  border-radius: 1.25rem;
+  border-radius: 0.625rem;
 }
 
 .glass-strong {
   background: var(--surface-strong);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
   border: 1px solid var(--border);
-  border-radius: 1.5rem;
-  box-shadow: var(--shadow);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-sm);
+}
+html:not(.light) .glass-strong {
+  background: var(--surface-raised);
+}
+
+/* A plain hairline-bounded panel — the default container of the rebuild. */
+.panel {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.hairline {
+  border-color: var(--border);
 }
 
 .accent-gradient {
@@ -163,181 +175,109 @@ body {
 }
 
 .accent-text {
-  background: linear-gradient(120deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: var(--accent);
 }
 
-/* ─── Floating-label inputs (large radii, soft focus) ─────── */
+/* ─── Inputs — flat, hairline, brass focus ring ──────────────── */
 
 .field-input {
   width: 100%;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 0.95rem;
-  padding: 1.45rem 1rem 0.55rem;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  padding: 1.5rem 0.9rem 0.55rem;
   color: var(--text);
   font-size: 0.95rem;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
-.field-input::placeholder {
-  color: transparent;
-}
+.field-input::placeholder { color: transparent; }
 .field-input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
-  background: var(--surface-strong);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 .field-input:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
-textarea.field-input {
-  padding-top: 1.6rem;
-  resize: none;
-}
+textarea.field-input { padding-top: 1.6rem; resize: none; }
 
 .field-label {
   position: absolute;
-  left: 1rem;
-  top: 0.95rem;
+  left: 0.9rem;
+  top: 1rem;
   font-size: 0.95rem;
   color: var(--text-dim);
   pointer-events: none;
-  transition: all 0.16s ease;
+  transition: all 0.15s ease;
 }
 .field-input:focus + .field-label,
 .field-input:not(:placeholder-shown) + .field-label {
-  top: 0.42rem;
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
+  top: 0.45rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--text-dim);
   font-weight: 600;
 }
 
-/* ─── Animations (physical, intentional) ───────────────────── */
+/* ─── Motion — restrained, intentional ───────────────────────── */
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 .fade-in-up {
-  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-.shimmer-text {
-  background: linear-gradient(90deg, var(--accent-2) 25%, var(--accent) 50%, var(--accent-2) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 2.4s linear infinite;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .plan-card-selected {
   border-color: var(--accent) !important;
-  box-shadow: 0 0 0 2px var(--accent), 0 8px 32px var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 8px;
-}
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 
-/* ─── Cinematic landing hero ───────────────────────────────── */
+/* ─── Hero (full-bleed editorial) ────────────────────────────── */
 
-/* Slow, almost-imperceptible drift on the hero photograph. */
 @keyframes heroDrift {
-  from { transform: scale(1.03); }
-  to   { transform: scale(1.11); }
+  from { transform: scale(1.04); }
+  to   { transform: scale(1.12); }
 }
 .hero-drift {
-  animation: heroDrift 28s ease-in-out infinite alternate;
+  animation: heroDrift 32s ease-in-out infinite alternate;
   will-change: transform;
 }
 
-/* The destination + dates are written straight onto the photograph as two large
-   underlined lines — no card, no box. Text is forced light in BOTH themes because
-   it always sits over the dark image. The hairline lights amber on focus. */
-.hero-ask .field-input {
+/* Unified search instrument on the hero — destination, dates and the action read
+   as one precise control. Inner fields are borderless segments; the panel itself
+   provides the single hairline frame and the dividers between segments. */
+.hero-panel .field-input {
   background: transparent;
   border: none;
-  border-bottom: 1.5px solid rgba(255, 255, 255, 0.3);
   border-radius: 0;
   box-shadow: none;
-  color: #fff;
-  font-size: clamp(1.05rem, 1.4vw, 1.45rem);
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  padding: 0.55rem 2.4rem 0.6rem 0;
+  padding: 1.55rem 1rem 0.65rem;
 }
-.hero-ask .field-input::placeholder {
-  color: rgba(255, 255, 255, 0.55);
-}
-.hero-ask .field-input:focus {
-  background: transparent;
-  box-shadow: none;
-  border-bottom-color: var(--accent);
-}
-.hero-ask .field-label {
-  display: none;
-}
-/* Field glyphs (search, calendar) read light over the photo. */
-.hero-ask .field-input svg,
-.hero-ask svg {
-  color: rgba(255, 255, 255, 0.65);
-}
-.hero-ask .field-input > span:first-child {
-  white-space: nowrap;
-  padding-right: 0.6rem;
-}
-/* Popovers (airport list, calendar) sit over the photo and near the next field,
-   so give them a solid surface — no bleed-through. */
-.hero-ask .glass-strong {
-  background: var(--surface-solid);
-  border-color: var(--border-strong);
-}
+.hero-panel .field-input:focus { box-shadow: none; }
+.hero-panel .glass-strong,
+.hero-panel .panel { background: var(--surface-solid); border-color: var(--border-strong); }
 
-/* Primary action, lit by the scene. Instead of a flat opaque block sitting on
-   top of the photograph, the CTA is a warm translucent amber that frosts what's
-   behind it, catches a highlight along its top edge, and casts a soft amber glow
-   into the scene — so it reads as part of the image, not pasted over it. */
+/* Primary action over the photograph — a solid brass block, precise edges. */
 .hero-cta {
   position: relative;
-  background: linear-gradient(135deg, rgba(246,176,104,0.90) 0%, rgba(224,122,52,0.86) 100%);
-  backdrop-filter: blur(6px) saturate(150%);
-  -webkit-backdrop-filter: blur(6px) saturate(150%);
-  border: 1px solid rgba(255,221,179,0.45);
-  box-shadow:
-    inset 0 1px 0 rgba(255,246,235,0.5),      /* top highlight — catches the light */
-    inset 0 -1px 0 rgba(120,54,16,0.22),      /* warm grounded lower edge */
-    0 6px 26px rgba(242,153,74,0.38),         /* amber glow bleeds into the scene */
-    0 2px 10px rgba(5,16,19,0.22);            /* a whisper of depth, not a hard drop */
-  transition: box-shadow 0.3s ease, filter 0.3s ease, transform 0.2s ease;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border: 1px solid var(--accent);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.5);
+  transition: filter 0.2s ease, transform 0.15s ease;
 }
-.hero-cta:hover {
-  filter: brightness(1.06);
-  box-shadow:
-    inset 0 1px 0 rgba(255,246,235,0.6),
-    inset 0 -1px 0 rgba(120,54,16,0.22),
-    0 8px 36px rgba(242,153,74,0.52),
-    0 2px 12px rgba(5,16,19,0.26);
-}
-.hero-cta:active {
-  transform: translateY(1px);
-  filter: brightness(0.97);
-}
+.hero-cta:hover { filter: brightness(1.06); }
+.hero-cta:active { transform: translateY(1px); }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-drift { animation: none; }
+  .fade-in-up { animation: none; }
 }

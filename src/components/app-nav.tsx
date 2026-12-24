@@ -41,24 +41,25 @@ export function AppNav({
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 px-4 sm:px-6 py-3">
+    <header className="sticky top-0 z-40">
       <nav
-        className={`rounded-2xl max-w-6xl mx-auto px-4 sm:px-5 py-2.5 flex items-center justify-between ${
+        className={`${
           isHome
-            ? "bg-[rgba(9,22,27,0.42)] backdrop-blur-xl border border-white/10"
-            : "glass-strong"
+            ? "border-b border-transparent"
+            : "border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--bg)_82%,transparent)] backdrop-blur-xl"
         }`}
       >
-        <Link href="/" className="flex items-center gap-2 shrink-0">
-          <span className="w-8 h-8 rounded-lg accent-gradient flex items-center justify-center text-[var(--accent-contrast)] font-bold">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+        <Link href="/" className="flex items-center gap-2.5 shrink-0">
+          <span className="w-7 h-7 rounded-md bg-[var(--accent)] flex items-center justify-center text-[var(--accent-contrast)] font-bold text-sm">
             M
           </span>
-          <span className={`font-display text-[1.35rem] leading-none tracking-tight hidden sm:block ${isHome ? "text-white/95" : "text-[var(--text)]"}`}>
+          <span className={`font-display text-[1.25rem] leading-none tracking-tight hidden sm:block ${isHome ? "text-white" : "text-[var(--text)]"}`}>
             MoveExec
           </span>
         </Link>
 
-        <div className="flex items-center gap-4 sm:gap-7">
+        <div className="flex items-center gap-6 sm:gap-9">
           {LINKS.map((l) => {
             const activeLink =
               l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
@@ -67,11 +68,11 @@ export function AppNav({
                 key={l.href}
                 href={l.href}
                 data-active={activeLink}
-                className={`nav-link text-[0.95rem] ${
+                className={`nav-link text-[0.9rem] tracking-tight ${
                   isHome
                     ? activeLink
                       ? "text-white"
-                      : "text-white/65 hover:text-white"
+                      : "text-white/60 hover:text-white"
                     : activeLink
                       ? "text-[var(--text)]"
                       : "text-[var(--text-muted)] hover:text-[var(--text)]"
@@ -136,6 +137,7 @@ export function AppNav({
               )}
             </AnimatePresence>
           </div>
+        </div>
         </div>
       </nav>
     </header>

@@ -84,11 +84,11 @@ export const FloatingSelect = forwardRef<HTMLSelectElement, SelectProps>(
           htmlFor={inputId}
           className="field-label"
           style={{
-            top: "0.42rem",
-            fontSize: "0.68rem",
-            letterSpacing: "0.04em",
+            top: "0.45rem",
+            fontSize: "0.66rem",
+            letterSpacing: "0.08em",
             textTransform: "uppercase",
-            color: "var(--accent)",
+            color: "var(--text-dim)",
             fontWeight: 600,
           }}
         >
@@ -120,7 +120,7 @@ export function GlassCard({
 }) {
   return (
     <motion.div
-      className={`${strong ? "glass-strong" : "glass"} rounded-2xl ${className}`}
+      className={`${strong ? "glass-strong" : "glass"} ${className}`}
       {...props}
     >
       {children}
@@ -145,17 +145,17 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    "relative inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-[0.98rem] font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed";
+    "relative inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-[0.95rem] font-semibold tracking-tight transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]";
   const variants = {
     primary:
-      "accent-gradient text-[var(--accent-contrast)] shadow-[0_12px_32px_-10px_rgba(242,153,74,0.5)] hover:brightness-110 hover:shadow-[0_16px_40px_-10px_rgba(242,153,74,0.62)]",
+      "bg-[var(--accent)] text-[var(--accent-contrast)] shadow-[var(--shadow-sm)] hover:brightness-[1.06]",
     ghost: "text-[var(--text-muted)] hover:text-[var(--text)]",
     outline:
-      "glass border border-[var(--border-strong)] text-[var(--text)] hover:border-[var(--accent)]",
+      "border border-[var(--border-strong)] text-[var(--text)] hover:border-[var(--accent)] hover:bg-[var(--surface)]",
   };
   return (
     <motion.button
-      whileTap={{ scale: 0.97 }}
+      whileTap={{ scale: 0.98 }}
       disabled={disabled || loading}
       className={`${base} ${variants[variant]} ${className}`}
       {...props}
