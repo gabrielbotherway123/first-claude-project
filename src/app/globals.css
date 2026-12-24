@@ -118,8 +118,9 @@ html.light {
 
 html {
   background: var(--bg);
-  /* Modest fluid base so the UI doesn't look lost on a large monitor. */
-  font-size: clamp(16px, 0.95rem + 0.14vw, 17.5px);
+  /* Gentle fluid base. Capped low so a wide desktop browser renders close to
+     the narrow preview — the UI shouldn't balloon just because the window is big. */
+  font-size: clamp(16px, 0.97rem + 0.07vw, 16.5px);
 }
 
 body {

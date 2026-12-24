@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { FloatingInput, FloatingTextarea, GlassCard, Button } from "@/components/ui";
+import { FloatingInput, FloatingTextarea, Button } from "@/components/ui";
 import { Select } from "@/components/select";
 import { DateRangePicker } from "@/components/date-range-picker";
 import { AirportSearch } from "@/components/airport-search";
@@ -226,7 +226,7 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
   if (loading) return <PlanningScreen />;
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12 sm:py-16">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
       <AnimatePresence>
         {draftRestored && (
           <motion.div
@@ -281,19 +281,16 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-6"
           >
-            <GlassCard strong className="p-7 space-y-5">
-              <SectionTitle>Traveller</SectionTitle>
+            <Section title="Traveller" hint="Who's travelling, and how we reach you.">
               <div className="grid sm:grid-cols-2 gap-4">
                 <FloatingInput label="Full name" value={form.fullName} onChange={(e) => set("fullName", e.target.value)} />
                 <FloatingInput label="Email" type="email" value={form.email} onChange={(e) => set("email", e.target.value)} />
                 <FloatingInput label="Phone" value={form.phone} onChange={(e) => set("phone", e.target.value)} className="sm:col-span-2" />
               </div>
-            </GlassCard>
+            </Section>
 
-            <GlassCard strong className="p-7 space-y-5">
-              <SectionTitle>Route</SectionTitle>
+            <Section title="Route" hint="Where you fly from, and where to.">
 
               {profile.defaultAirports.length > 0 && (
                 <div className="flex flex-wrap gap-2">
@@ -347,10 +344,9 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
                   + Add destination
                 </button>
               </div>
-            </GlassCard>
+            </Section>
 
-            <GlassCard strong className="p-7 space-y-5">
-              <SectionTitle>Dates & party</SectionTitle>
+            <Section title="Dates & party" hint="When you go, your budget, and party size.">
               <DateRangePicker from={form.departureDate} to={form.returnDate} onChange={setDates} />
 
               <div className="grid sm:grid-cols-2 gap-4">
@@ -396,9 +392,9 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
                 onChange={(v) => set("cabinClass", v as TripFormData["cabinClass"])}
                 options={CABIN_OPTIONS}
               />
-            </GlassCard>
+            </Section>
 
-            <div className="flex justify-end">
+            <div className="flex justify-end pt-8 border-t border-[var(--border)]">
               <Button onClick={() => setStep(2)}>Continue →</Button>
             </div>
           </motion.div>
@@ -409,10 +405,8 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 20 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-6"
           >
-            <GlassCard strong className="p-7 space-y-5">
-              <SectionTitle>Airline</SectionTitle>
+            <Section title="Airline" hint="Any carrier preference and rewards.">
               <div className="grid sm:grid-cols-2 gap-4">
                 <AirlineSelect
                   label="Preferred airline"
@@ -439,10 +433,9 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
                   )}
                 </div>
               </div>
-            </GlassCard>
+            </Section>
 
-            <GlassCard strong className="p-7 space-y-5">
-              <SectionTitle>Accommodation</SectionTitle>
+            <Section title="Accommodation" hint="Hotel standard and what matters on-site.">
               <div className="grid sm:grid-cols-2 gap-4">
                 <Select
                   label="Hotel rating"
@@ -480,10 +473,9 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
                   ))}
                 </div>
               </div>
-            </GlassCard>
+            </Section>
 
-            <GlassCard strong className="p-7 space-y-5">
-              <SectionTitle>Context</SectionTitle>
+            <Section title="Context" hint="Why you're going, and anything we should know.">
               <div>
                 <Select
                   label="Purpose of trip"
@@ -509,7 +501,7 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
                 value={form.specialRequirements ?? ""}
                 onChange={(e) => set("specialRequirements", e.target.value)}
               />
-            </GlassCard>
+            </Section>
 
             {error && (
               <div className="rounded-2xl bg-[var(--danger)]/10 border border-[var(--danger)]/30 px-4 py-3 text-sm text-[var(--danger)]">
@@ -517,7 +509,7 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
               </div>
             )}
 
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between pt-8 border-t border-[var(--border)]">
               <button onClick={() => setStep(1)} className="text-sm text-[var(--text-muted)] hover:text-[var(--text)]">
                 ← Back
               </button>
@@ -627,6 +619,29 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
     <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-[var(--text-dim)]">
       {children}
     </h2>
+  );
+}
+
+/** A form section laid out as label + hint on the left, fields on the right —
+ *  so the page uses the width instead of a thin centred ribbon. Stacks on
+ *  mobile; hairline rule between sections. */
+function Section({
+  title,
+  hint,
+  children,
+}: {
+  title: string;
+  hint: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="grid md:grid-cols-[13rem_1fr] gap-x-12 gap-y-5 py-9 border-t border-[var(--border)] first:border-t-0 first:pt-2">
+      <div>
+        <SectionTitle>{title}</SectionTitle>
+        <p className="mt-2 text-sm text-[var(--text-dim)] leading-relaxed hidden md:block">{hint}</p>
+      </div>
+      <div className="space-y-5">{children}</div>
+    </div>
   );
 }
 
