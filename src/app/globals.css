@@ -315,6 +315,14 @@ textarea.field-input { resize: none; }
 
 ::selection { background: var(--accent); color: var(--accent-contrast); }
 
+/* Sign-in / sign-up sit straight on the skyline — light text with a soft shadow
+   so the heading, labels and fields read over the photo in both themes, no
+   backdrop needed. */
+.auth-photo { color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92), 0 2px 16px rgba(0, 0, 0, 0.7); }
+.auth-photo .field-input { color: #fff; border-bottom-color: rgba(255, 255, 255, 0.68); }
+.auth-photo .field-input:focus { border-bottom-color: var(--accent); }
+.auth-photo .field-label { color: #fff; }
+
 /* Primary action over the photograph — a solid brass block, precise edges. */
 .hero-cta {
   position: relative;

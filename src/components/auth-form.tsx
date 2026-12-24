@@ -36,21 +36,12 @@ export function AuthForm({
           sizes="100vw"
           className="object-cover object-center"
         />
-        {/* Scrim is strong right behind the form so the text has a readable
-            ground, then fades to nothing — the photo stays bold at the edges. */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(70% 72% at 50% 47%, color-mix(in srgb, var(--bg) 88%, transparent) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 38%, transparent 80%)",
-          }}
-        />
       </div>
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full max-w-md"
+        className="auth-photo relative z-10 w-full max-w-md"
       >
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 mb-6">
@@ -62,7 +53,7 @@ export function AuthForm({
           <h1 className="text-3xl font-semibold tracking-tight mb-2">
             {isSignup ? "Create your account" : "Welcome back"}
           </h1>
-          <p className="text-[var(--text-muted)] text-sm">
+          <p className="text-white/90 text-sm">
             {isSignup ? "Start planning in seconds." : "Sign in to your account."}
           </p>
         </div>
@@ -128,7 +119,7 @@ export function AuthForm({
           </form>
         </GlassCard>
 
-        <p className="text-center text-sm text-[var(--text-muted)] mt-6">
+        <p className="text-center text-sm text-white/90 mt-6">
           {isSignup ? "Already have an account? " : "Don't have an account? "}
           <Link
             href={isSignup ? "/sign-in" : "/sign-up"}
@@ -138,7 +129,7 @@ export function AuthForm({
           </Link>
         </p>
 
-        <p className="text-center text-xs text-[var(--text-dim)] mt-3">
+        <p className="text-center text-xs text-white/80 mt-3">
           By continuing you agree to our{" "}
           <Link href="/terms" className="text-[var(--accent)] hover:underline">
             Terms &amp; Privacy Policy
