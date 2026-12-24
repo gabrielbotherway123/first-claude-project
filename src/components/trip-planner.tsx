@@ -241,7 +241,8 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-2xl px-4 py-12 sm:py-16 lg:mx-0 lg:ml-auto lg:mr-[7vw] lg:max-w-xl lg:px-0">
+      <div className="relative z-10 lg:pl-[25%]">
+        <div className="mx-auto max-w-2xl px-4 py-12 sm:py-16 lg:px-10">
       <AnimatePresence>
         {draftRestored && (
           <motion.div
@@ -541,6 +542,7 @@ export function TripPlanner({ profile, seed }: { profile: UserProfile; seed?: Se
           </motion.div>
         )}
       </AnimatePresence>
+        </div>
       </div>
     </>
   );
