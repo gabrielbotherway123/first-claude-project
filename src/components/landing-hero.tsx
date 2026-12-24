@@ -16,17 +16,6 @@ const DRAFT_KEY = "mx:welcome";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-// The page fills out below the hero with somewhere to go — the hubs execs live
-// in, as a timetable of rows. Tapping one drops it into the search.
-const DESTINATIONS = [
-  { city: "London", iata: "LHR", country: "United Kingdom", note: "The standing HQ trip." },
-  { city: "New York", iata: "JFK", country: "United States", note: "Red-eye out, in by nine." },
-  { city: "Singapore", iata: "SIN", country: "Singapore", note: "The APAC hub, one stop from everywhere." },
-  { city: "Dubai", iata: "DXB", country: "United Arab Emirates", note: "Halfway to the rest of the world." },
-  { city: "Tokyo", iata: "HND", country: "Japan", note: "Close the deal in Marunouchi." },
-  { city: "Sydney", iata: "SYD", country: "Australia", note: "The southern-hemisphere swing." },
-];
-
 function greeting(): string {
   const h = new Date().getHours();
   if (h < 12) return "Good morning";
@@ -78,12 +67,6 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
     setLeaving(true);
     const params = new URLSearchParams({ dest: destination, from, to });
     setTimeout(() => router.push(`/plan?${params.toString()}`), 420);
-  }
-
-  function pickDestination(d: (typeof DESTINATIONS)[number]) {
-    setDestination(`${d.city} (${d.iata})`);
-    setError("");
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   const stagger: Variants = {
@@ -207,40 +190,6 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
             </motion.div>
           </div>
         </motion.div>
-      </section>
-
-      {/* ── A timetable of hubs — hairline rows, no cards ── */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-10 lg:px-16 py-20 sm:py-28">
-        <div className="flex items-baseline justify-between gap-4 pb-6 border-b border-[var(--border-strong)]">
-          <h2 className="font-display text-[clamp(1.6rem,2.6vw,2.6rem)] leading-tight tracking-[-0.01em]">Where to next</h2>
-          <p className="text-[var(--text-muted)] text-sm hidden sm:block">Hubs our travellers keep returning to.</p>
-        </div>
-        <div>
-          {DESTINATIONS.map((d, i) => (
-            <motion.button
-              key={d.iata}
-              type="button"
-              onClick={() => pickDestination(d)}
-              {...(rm
-                ? {}
-                : {
-                    initial: { opacity: 0, y: 14 },
-                    whileInView: { opacity: 1, y: 0 },
-                    viewport: { once: true, margin: "-8%" },
-                    transition: { duration: 0.5, ease: EASE, delay: (i % 6) * 0.05 },
-                  })}
-              className="group w-full grid grid-cols-[1fr_auto] sm:grid-cols-[14rem_1fr_auto] items-baseline gap-x-8 gap-y-1 py-5 sm:py-6 text-left border-t border-[var(--border)] transition-colors"
-            >
-              <span className="font-display text-[clamp(1.5rem,2vw,1.95rem)] leading-none text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
-                {d.city}
-              </span>
-              <span className="hidden sm:block text-[var(--text-muted)] text-sm">{d.note}</span>
-              <span className="justify-self-end font-mono text-xs tracking-[0.12em] text-[var(--text-dim)] group-hover:text-[var(--accent)] transition-colors">
-                {d.country.toUpperCase()} · {d.iata}
-              </span>
-            </motion.button>
-          ))}
-        </div>
       </section>
     </motion.div>
   );
