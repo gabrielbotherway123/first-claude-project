@@ -67,7 +67,8 @@ export function AirportSearch({
   }, []);
 
   function select(a: Airport) {
-    const formatted = `${a.city} ${a.name} (${a.iata})`;
+    // City + code reads cleanly, even blown up as a headline word on the hero.
+    const formatted = `${a.city} (${a.iata})`;
     skipNextFetch.current = true;
     setQuery(formatted);
     onChange(formatted);
@@ -127,7 +128,7 @@ export function AirportSearch({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.14 }}
-            className="absolute z-50 mt-2 w-full glass-strong rounded-xl overflow-hidden py-1 max-h-72 overflow-y-auto"
+            className="absolute z-50 mt-2 w-full popover rounded-xl overflow-hidden py-1 max-h-72 overflow-y-auto"
           >
             {results.map((a, i) => (
               <li key={a.iata}>

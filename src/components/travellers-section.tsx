@@ -61,7 +61,7 @@ export function TravellersSection({
   );
 
   return (
-    <GlassCard strong className="p-6 space-y-5">
+    <GlassCard strong className="space-y-6">
       <div>
         <h2 className="font-display text-[clamp(1.3rem,1.6vw,1.6rem)] leading-tight">Travellers</h2>
         <p className="text-sm text-[var(--text-muted)] mt-1">
@@ -70,7 +70,7 @@ export function TravellersSection({
       </div>
 
       {/* You */}
-      <div className="rounded-2xl border border-[var(--border)] p-5 space-y-4">
+      <div className="border-t border-[var(--border)] pt-5 space-y-4">
         <div className="flex items-center gap-2">
           <span className="text-sm font-semibold">You</span>
           {self && (
@@ -91,8 +91,8 @@ export function TravellersSection({
       </div>
 
       {/* Companions */}
-      <div className="space-y-3">
-        <p className="text-sm font-semibold">Other travellers</p>
+      <div>
+        <p className="text-sm font-semibold mb-1">Other travellers</p>
         {companions.length === 0 && (
           <p className="text-sm text-[var(--text-dim)]">
             Add family or colleagues so you can pick them when booking for more than one.
@@ -232,7 +232,7 @@ function CompanionRow({
 
   if (editing) {
     return (
-      <div className="rounded-2xl border border-[var(--border)] p-5 space-y-4">
+      <div className="border-t border-[var(--border)] pt-5 space-y-4">
         <PassengerFields draft={draft} onChange={setDraft} />
         <div className="flex items-center gap-3">
           <SaveRow
@@ -259,7 +259,7 @@ function CompanionRow({
   }
 
   return (
-    <div className="flex items-center gap-4 rounded-2xl border border-[var(--border)] px-5 py-3.5">
+    <div className="flex items-center gap-4 border-t border-[var(--border)] py-4">
       <div className="min-w-0 flex-1">
         <p className="font-medium truncate">{labelFor(passenger)}</p>
         <p className="text-sm text-[var(--text-dim)]">Born {passenger.bornOn}</p>
@@ -297,7 +297,7 @@ function AddCompanion({ onAdded }: { onAdded: (p: SavedPassenger) => void }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="text-sm text-[var(--accent)] hover:underline"
+        className="text-sm text-[var(--accent)] hover:underline mt-4 inline-block"
       >
         + Add traveller
       </button>

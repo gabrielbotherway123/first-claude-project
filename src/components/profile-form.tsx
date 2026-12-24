@@ -82,7 +82,7 @@ export function ProfileForm({ profile }: { profile: UserProfile }) {
       transition={{ duration: 0.4 }}
       className="space-y-6"
     >
-      <GlassCard strong className="p-6 space-y-5">
+      <GlassCard strong className="pt-8 border-t border-[var(--border)] space-y-5">
         <SectionTitle>Contact</SectionTitle>
         <div className="grid sm:grid-cols-2 gap-4">
           <FloatingInput label="Full name" value={name} onChange={(e) => setName(e.target.value)} />
@@ -95,7 +95,7 @@ export function ProfileForm({ profile }: { profile: UserProfile }) {
         <FloatingInput label="Email" value={profile.email} disabled />
       </GlassCard>
 
-      <GlassCard strong className="p-6 space-y-4">
+      <GlassCard strong className="pt-8 border-t border-[var(--border)] space-y-4">
         <SectionTitle>Home airports</SectionTitle>
         <p className="text-sm text-[var(--text-muted)] -mt-2">Airports you fly from most often.</p>
         <div className="space-y-3">
@@ -126,7 +126,7 @@ export function ProfileForm({ profile }: { profile: UserProfile }) {
         </button>
       </GlassCard>
 
-      <GlassCard strong className="p-6 space-y-4">
+      <GlassCard strong className="pt-8 border-t border-[var(--border)] space-y-4">
         <SectionTitle>Airlines & rewards</SectionTitle>
         <p className="text-sm text-[var(--text-muted)] -mt-2">
           Your airlines and frequent-flyer numbers.
@@ -166,7 +166,7 @@ export function ProfileForm({ profile }: { profile: UserProfile }) {
         </button>
       </GlassCard>
 
-      <GlassCard strong className="p-6 space-y-5">
+      <GlassCard strong className="pt-8 border-t border-[var(--border)] space-y-5">
         <SectionTitle>Travel defaults</SectionTitle>
         <div>
           <FieldLabel>Preferred cabin class</FieldLabel>

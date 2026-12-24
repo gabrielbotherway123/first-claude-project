@@ -153,21 +153,27 @@ body {
   border-radius: 0.625rem;
 }
 
+/* Layout surfaces are open now — no card, no border, no radius. Structure comes
+   from hairline rules and whitespace, not from boxes floating on the page. */
 .glass-strong {
-  background: var(--surface-strong);
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-  box-shadow: var(--shadow-sm);
-}
-html:not(.light) .glass-strong {
-  background: var(--surface-raised);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-/* A plain hairline-bounded panel — the default container of the rebuild. */
+/* Transient menus (dropdowns, calendar, account) stay solid and readable — these
+   are meant to float above the page, unlike layout content. */
+.popover {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
 .panel {
-  background: var(--surface-solid);
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
 }
 
 .hairline {
@@ -186,32 +192,29 @@ html:not(.light) .glass-strong {
 
 .field-input {
   width: 100%;
-  background: var(--field-fill);
-  border: 1px solid transparent;
-  border-bottom: 2px solid var(--border-strong);
-  border-radius: 0.4rem 0.4rem 0 0;
-  padding: 1.6rem 0.9rem 0.55rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--border-strong);
+  border-radius: 0;
+  padding: 1.45rem 0.15rem 0.5rem;
   color: var(--text);
-  font-size: 0.98rem;
+  font-size: 1rem;
   outline: none;
-  transition: background 0.16s ease, border-color 0.16s ease;
+  transition: border-color 0.16s ease;
 }
 .field-input::placeholder { color: var(--text-dim); opacity: 0.7; }
-.field-input:focus {
-  background: var(--field-fill-strong);
-  border-bottom-color: var(--accent);
-}
+.field-input:focus { border-bottom-color: var(--accent); }
 .field-input:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
 textarea.field-input { resize: none; }
 
-/* Label sits above the value at all times — a labelled row, not a floating box. */
+/* A field is a labelled line, not a box: the label sits above an open underline. */
 .field-label {
   position: absolute;
-  left: 0.9rem;
-  top: 0.55rem;
+  left: 0.15rem;
+  top: 0.4rem;
   font-size: 0.64rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -253,20 +256,38 @@ textarea.field-input { resize: none; }
 /* Unified search instrument on the hero — destination, dates and the action read
    as one precise control. Inner fields are borderless segments; the panel itself
    provides the single hairline frame and the dividers between segments. */
-.hero-panel .field-input {
+/* The hero search is a sentence, not a form. Each input is a chrome-less word
+   set in the display serif, carrying only a soft baseline that lights brass when
+   you edit it. No fields, no bar — you type your trip into the headline itself. */
+.hero-compose .field-input {
   background: transparent;
   border: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.28);
   border-radius: 0;
   box-shadow: none;
   color: #fff;
-  padding: 1.85rem 1.1rem 0.8rem;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-size: inherit;
+  line-height: 1.1;
+  padding: 0 0.1em 0.1em;
 }
-.hero-panel .field-input::placeholder { color: rgba(255, 255, 255, 0.5); }
-.hero-panel .field-input:focus { background: rgba(255, 255, 255, 0.05); }
-.hero-panel .field-label { color: rgba(255, 255, 255, 0.55); }
-.hero-panel svg { color: rgba(255, 255, 255, 0.6); }
-.hero-panel .glass-strong,
-.hero-panel .panel { background: #12151d; border-color: rgba(255, 255, 255, 0.12); }
+.hero-compose .field-input::placeholder { color: rgba(255, 255, 255, 0.42); font-style: italic; }
+.hero-compose .field-input:focus { border-bottom-color: var(--accent); }
+.hero-compose .field-label { display: none; }
+.hero-compose svg { display: none; }
+/* On the date word, drop the trailing nights badge + calendar glyph — just the dates. */
+.hero-compose button.field-input > span:last-child { display: none; }
+.hero-compose button.field-input { justify-content: flex-start; }
+.hero-compose .popover {
+  background: #12151d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--font-inter), sans-serif;
+  letter-spacing: 0;
+}
+/* The dropdowns underneath return to a normal readable size and colour. */
+.hero-compose .popover * { font-size: initial; color: var(--text); }
 
 /* Primary action over the photograph — a solid brass block, precise edges. */
 .hero-cta {

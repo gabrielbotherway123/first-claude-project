@@ -112,55 +112,53 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: leaving ? 0 : 0.08 }}
           className="w-full max-w-3xl"
         >
-          <p className="text-white/65 text-[clamp(0.85rem,0.95vw,1rem)] tracking-tight mb-[clamp(0.6rem,1vw,0.9rem)]">
+          <p className="text-white/60 text-[clamp(0.85rem,0.95vw,1rem)] tracking-tight mb-[clamp(1rem,2vw,1.6rem)]">
             {greeting()}{firstName ? `, ${firstName}` : ""}
           </p>
-          <h1 className="font-display text-white leading-[0.9] text-[clamp(2.6rem,6vw,5.5rem)] mb-[clamp(0.9rem,1.6vw,1.4rem)]">
-            Where to?
-          </h1>
-          <p className="text-white/55 text-[clamp(0.95rem,1.1vw,1.2rem)] max-w-md mb-[clamp(1.75rem,3.5vw,2.75rem)]">
-            Flights, stays and transfers — arranged in one move.
-          </p>
 
-          {/* One integrated search bar, fused into the scene — not a floating card.
-              Labelled cells share a single dark surface, divided by hairlines. */}
-          <div className="hero-panel w-full max-w-3xl bg-[rgba(12,15,21,0.9)] backdrop-blur-xl border border-white/15 rounded-lg shadow-[0_26px_64px_-26px_rgba(0,0,0,0.7)] flex flex-col sm:flex-row sm:items-stretch">
-            <div className="flex-1 min-w-0 border-b sm:border-b-0 sm:border-r border-white/10">
+          {/* The search IS the headline. You type your trip into the sentence —
+              no fields, no bar, nothing floating. */}
+          <div className="hero-compose text-[clamp(2.1rem,5vw,4rem)]">
+            <span className="font-display text-white/55">I’m heading to</span>
+            <div className="mt-[0.35em] font-display text-white">
               <AirportSearch
                 label="Destination"
-                placeholder="City or airport"
+                placeholder="a city…"
                 value={destination}
                 onChange={setDestination}
               />
             </div>
-            <div className="flex-1 min-w-0">
-              <DateRangePicker
-                from={from}
-                to={to}
-                placeholder="Add dates"
-                onChange={(f, t) => {
-                  setFrom(f);
-                  setTo(t);
-                }}
-              />
+            <div className="mt-[0.7em] flex flex-wrap items-baseline gap-x-[0.4em] text-[0.46em]">
+              <span className="font-display text-white/55">on</span>
+              <span className="font-display text-white inline-block min-w-[6em]">
+                <DateRangePicker
+                  from={from}
+                  to={to}
+                  placeholder="choose your dates"
+                  onChange={(f, t) => {
+                    setFrom(f);
+                    setTo(t);
+                  }}
+                />
+              </span>
             </div>
+          </div>
+
+          <div className="mt-[clamp(2rem,4vw,3rem)] flex items-center gap-6">
             <button
               type="button"
               onClick={cont}
-              className="hero-cta shrink-0 flex items-center justify-center gap-2 px-8 py-4 sm:py-0 font-semibold text-[0.95rem] rounded-b-lg sm:rounded-b-none sm:rounded-r-[0.4rem]"
+              className="text-[clamp(1rem,1.3vw,1.2rem)] font-medium text-[var(--accent)] hover:text-white transition-colors border-b-2 border-[var(--accent)] pb-1"
             >
-              Search
+              Find flights
             </button>
-          </div>
-
-          <div className="mt-4 h-5">
             <AnimatePresence>
               {error && (
                 <motion.p
                   initial={{ opacity: 0, x: -6 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0 }}
-                  className="text-[0.9rem] text-[#f0a090]"
+                  className="text-[0.95rem] text-[#f0a090]"
                 >
                   {error}
                 </motion.p>

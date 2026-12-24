@@ -128,7 +128,7 @@ export function DateRangePicker({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.16 }}
-            className="absolute z-50 mt-2 glass-strong rounded-2xl p-4 left-0 sm:left-auto"
+            className="absolute z-50 mt-2 popover rounded-2xl p-4 left-0 sm:left-auto"
           >
             <div className="flex items-center justify-between mb-3">
               <button

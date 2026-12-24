@@ -107,7 +107,7 @@ export function AppNav({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -8, scale: 0.96 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute right-0 mt-2 w-56 glass-strong rounded-xl overflow-hidden py-1"
+                  className="absolute right-0 mt-2 w-56 popover rounded-xl overflow-hidden py-1"
                 >
                   <div className="px-4 py-3 border-b border-[var(--border)]">
                     <p className="text-sm font-medium truncate">{name || "Traveller"}</p>

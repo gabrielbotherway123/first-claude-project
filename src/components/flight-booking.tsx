@@ -479,14 +479,14 @@ export function FlightBooking({
             <p className="text-sm text-[var(--text-muted)] mb-3">
               {offers.length} fare{offers.length === 1 ? "" : "s"} · sorted by price
             </p>
-            <div className="space-y-3 mb-8">
+            <div className="border-b border-[var(--border)] mb-8">
               {offers.map((offer, i) => (
                 <motion.div
                   key={offer.offerId}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: Math.min(i * 0.04, 0.4) }}
-                  className="glass-strong rounded-2xl p-4 sm:p-5"
+                  className="border-t border-[var(--border)] py-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                     <div className="flex items-center gap-2">
@@ -575,7 +575,7 @@ export function FlightBooking({
             </div>
 
             {passengers.map((p, i) => (
-              <div key={i} id={`pax-${i}`} className="glass-strong rounded-2xl p-6 mb-4 scroll-mt-24">
+              <div key={i} id={`pax-${i}`} className="border-t border-[var(--border)] pt-6 pb-2 mb-2 scroll-mt-24">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                   <h3 className="font-display text-lg leading-tight">
                     {i === 0 ? "Lead traveller" : `Traveller ${i + 1}`}
@@ -620,7 +620,7 @@ export function FlightBooking({
               </div>
             ))}
 
-            <div className="glass-strong rounded-2xl p-6 mb-8">
+            <div className="border-t border-[var(--border)] pt-6 mb-8">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <p className="text-xs text-[var(--text-dim)] uppercase mb-1">Pay now</p>

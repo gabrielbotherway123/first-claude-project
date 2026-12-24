@@ -36,7 +36,7 @@ export default async function TripsPage() {
       </div>
 
       {trips.length === 0 ? (
-        <div className="glass-strong rounded-2xl p-12 text-center fade-in-up">
+        <div className="py-16 text-center border-y border-[var(--border)]">
           <h2 className="text-xl font-semibold mb-2">No trips yet</h2>
           <p className="text-[var(--text-muted)] mb-6">Plan your first journey to get started.</p>
           <Link href="/">
@@ -44,8 +44,8 @@ export default async function TripsPage() {
           </Link>
         </div>
       ) : (
-        <div className="space-y-3">
-          {trips.map((trip, i) => {
+        <div className="border-b border-[var(--border)]">
+          {trips.map((trip) => {
             let destinations: string[] = [];
             try {
               const parsed = JSON.parse(trip.destinations);
@@ -58,10 +58,9 @@ export default async function TripsPage() {
             return (
               <Link key={trip.id} href={href}>
                 <div
-                  className="glass-strong rounded-2xl p-5 flex items-center gap-5 hover:border-[var(--accent)] transition-colors fade-in-up"
-                  style={{ animationDelay: `${i * 0.05}s` }}
+                  className="flex items-center gap-4 py-5 border-t border-[var(--border)] hover:bg-[var(--surface)] transition-colors"
                 >
-                  <div className="w-11 h-11 rounded-xl border border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0">
+                  <div className="text-[var(--accent)] shrink-0">
                     <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M2 16l20-6-9 11-2.5-6L2 16z" />
                     </svg>
@@ -115,14 +114,13 @@ export default async function TripsPage() {
               <Button variant="outline">+ Book a flight</Button>
             </Link>
           </div>
-          <div className="space-y-3">
-            {flightOrders.map((order, i) => (
+          <div className="border-b border-[var(--border)]">
+            {flightOrders.map((order) => (
               <Link key={order.id} href={`/flights/orders/${order.id}`}>
                 <div
-                  className="glass-strong rounded-2xl p-5 flex items-center gap-5 hover:border-[var(--accent)] transition-colors fade-in-up"
-                  style={{ animationDelay: `${i * 0.05}s` }}
+                  className="flex items-center gap-4 py-5 border-t border-[var(--border)] hover:bg-[var(--surface)] transition-colors"
                 >
-                  <div className="w-11 h-11 rounded-xl border border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0">
+                  <div className="text-[var(--accent)] shrink-0">
                     <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M2 16l20-6-9 11-2.5-6L2 16z" />
                     </svg>
@@ -163,14 +161,13 @@ export default async function TripsPage() {
               </p>
             </div>
           </div>
-          <div className="space-y-3">
-            {hotelOrders.map((order, i) => (
+          <div className="border-b border-[var(--border)]">
+            {hotelOrders.map((order) => (
               <Link key={order.id} href={`/hotels/orders/${order.id}`}>
                 <div
-                  className="glass-strong rounded-2xl p-5 flex items-center gap-5 hover:border-[var(--accent)] transition-colors fade-in-up"
-                  style={{ animationDelay: `${i * 0.05}s` }}
+                  className="flex items-center gap-4 py-5 border-t border-[var(--border)] hover:bg-[var(--surface)] transition-colors"
                 >
-                  <div className="w-11 h-11 rounded-xl border border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0">
+                  <div className="text-[var(--accent)] shrink-0">
                     <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M3 18v-6a2 2 0 012-2h14a2 2 0 012 2v6M3 18h18M3 18v2m18-2v2M7 10V8a2 2 0 012-2h6a2 2 0 012 2v2" />
                     </svg>
