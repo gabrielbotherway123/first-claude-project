@@ -135,6 +135,12 @@ interface DuffelOfferRequest {
   passengers: { id: string; type?: string }[];
 }
 
+export interface DuffelOrderDocument {
+  type: string; // e.g. "electronic_ticket"
+  unique_identifier: string; // the e-ticket number
+  passenger_ids?: string[];
+}
+
 export interface DuffelOrder {
   id: string;
   booking_reference: string;
@@ -149,6 +155,7 @@ export interface DuffelOrder {
     family_name: string;
     title?: string;
   }[];
+  documents?: DuffelOrderDocument[];
 }
 
 /* ─── Normalised offer summary used by MoveExec ────────────────── */
@@ -344,4 +351,34 @@ export async function createDuffelOrder(input: {
     },
     timeoutMs: 60_000,
   });
+}
+
+/**
+ * Fetch a placed order from Duffel, including its `documents` (e-tickets). Used
+ * on the confirmation page so real e-ticket numbers appear automatically once the
+ * airline issues them in live mode. Resilient: returns null on any failure rather
+ * than breaking the confirmation page.
+ */
+export async function getDuffelOrder(duffelOrderId: string): Promise<DuffelOrder | null> {
+  try {
+    return await duffelFetch<DuffelOrder>(`/air/orders/${encodeURIComponent(duffelOrderId)}`, {
+      timeoutMs: 20_000,
+    });
+  } catch {
+    return null;
+  }
+}
+
+/** E-ticket numbers from a placed order, keyed by Duffel passenger id where known. */
+export async function getDuffelETickets(
+  duffelOrderId: string
+): Promise<{ ticketNumber: string; passengerId?: string }[]> {
+  const order = await getDuffelOrder(duffelOrderId);
+  const docs = (order?.documents ?? []).filter(
+    (d) => d.type === "electronic_ticket" && d.unique_identifier
+  );
+  return docs.map((d) => ({
+    ticketNumber: d.unique_identifier,
+    passengerId: d.passenger_ids?.[0],
+  }));
 }

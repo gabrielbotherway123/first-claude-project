@@ -82,11 +82,6 @@ export function ProfileForm({ profile }: { profile: UserProfile }) {
       transition={{ duration: 0.4 }}
       className="space-y-6"
     >
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight">Profile & preferences</h1>
-        <p className="text-[var(--text-muted)] mt-1">Set once, applied to every trip.</p>
-      </div>
-
       <GlassCard strong className="p-6 space-y-5">
         <SectionTitle>Contact</SectionTitle>
         <div className="grid sm:grid-cols-2 gap-4">
@@ -253,9 +248,7 @@ export function ProfileForm({ profile }: { profile: UserProfile }) {
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-[var(--accent)]">
-      {children}
-    </h2>
+    <h2 className="font-display text-[clamp(1.25rem,1.5vw,1.5rem)] leading-tight">{children}</h2>
   );
 }
 

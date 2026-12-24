@@ -40,6 +40,18 @@ export interface PreferredAirline {
   rewardsNumber: string;
 }
 
+/** A traveller saved to the profile, used to auto-fill booking. The user's own
+ *  details are the row with isSelf = true. */
+export interface SavedPassenger {
+  id: string;
+  isSelf: boolean;
+  title: string; // mr | mrs | ms | miss
+  givenName: string;
+  familyName: string;
+  bornOn: string; // YYYY-MM-DD
+  gender: string; // m | f
+}
+
 export interface UserProfile {
   id: string;
   name: string;

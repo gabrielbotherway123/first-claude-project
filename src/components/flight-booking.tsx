@@ -8,7 +8,7 @@ import { Select } from "@/components/select";
 import { AirportSearch } from "@/components/airport-search";
 import { extractIata } from "@/lib/airports";
 import { convertCurrency } from "@/lib/currency";
-import type { FlightDetail } from "@/lib/types";
+import type { FlightDetail, SavedPassenger } from "@/lib/types";
 
 interface OfferView {
   offerId: string;
@@ -92,14 +92,17 @@ export function FlightBooking({
   prefill,
   hotel,
   contact,
+  savedPassengers = [],
 }: {
   configured: boolean;
   liveMode: boolean;
   prefill: FlightsPrefill;
   hotel?: { city: string; checkIn: string; checkOut: string; adults: number } | null;
   contact: { name: string; email: string; phone: string };
+  savedPassengers?: SavedPassenger[];
 }) {
   const router = useRouter();
+  const self = savedPassengers.find((p) => p.isSelf) ?? null;
 
   const [step, setStep] = useState<"search" | "results" | "checkout">("search");
   const [origin, setOrigin] = useState(prefill.origin);
@@ -190,11 +193,20 @@ export function FlightBooking({
   function selectOffer(offer: OfferView) {
     const count = offer.passengerIds.length;
     const { given, family } = splitName(contact.name);
-    const forms = Array.from({ length: count }, (_, i) =>
-      i === 0
-        ? { ...emptyPassenger(), givenName: given, familyName: family, email: contact.email, phoneNumber: contact.phone }
-        : emptyPassenger()
-    );
+    // Lead traveller fills from the saved "You" profile when it's set, so the
+    // whole first passenger is prefilled; otherwise just the name from contact.
+    const lead: PassengerForm = self
+      ? {
+          title: self.title,
+          givenName: self.givenName,
+          familyName: self.familyName,
+          bornOn: self.bornOn,
+          gender: self.gender,
+          email: contact.email,
+          phoneNumber: contact.phone,
+        }
+      : { ...emptyPassenger(), givenName: given, familyName: family, email: contact.email, phoneNumber: contact.phone };
+    const forms = Array.from({ length: count }, (_, i) => (i === 0 ? lead : emptyPassenger()));
     setSelected(offer);
     setPassengers(forms);
     setError("");
@@ -204,6 +216,30 @@ export function FlightBooking({
 
   function setPassenger(i: number, key: keyof PassengerForm, value: string) {
     setPassengers((prev) => prev.map((p, idx) => (idx === i ? { ...p, [key]: value } : p)));
+  }
+
+  // Fill a passenger slot from a saved traveller. Name/title/DOB/gender come from
+  // the saved record; email & phone aren't stored, so a companion inherits the
+  // lead's contact (the booking contact is shared) unless already filled.
+  function applySaved(i: number, id: string) {
+    const sp = savedPassengers.find((p) => p.id === id);
+    if (!sp) return;
+    setPassengers((prev) =>
+      prev.map((p, idx) => {
+        if (idx !== i) return p;
+        const lead = prev[0];
+        return {
+          ...p,
+          title: sp.title,
+          givenName: sp.givenName,
+          familyName: sp.familyName,
+          bornOn: sp.bornOn,
+          gender: sp.gender,
+          email: p.email || (i > 0 ? lead.email : p.email),
+          phoneNumber: p.phoneNumber || (i > 0 ? lead.phoneNumber : p.phoneNumber),
+        };
+      })
+    );
   }
 
   function validatePassengers(): { message: string; focusId: string } | null {
@@ -345,8 +381,7 @@ export function FlightBooking({
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       <div className="text-center mb-8">
-        <p className="text-xs tracking-[0.3em] uppercase text-[var(--accent)] mb-2">Book direct</p>
-        <h1 className="font-display text-4xl tracking-tight">Flights</h1>
+        <h1 className="font-display text-[clamp(2rem,3vw,3rem)] tracking-tight">Book a flight</h1>
         {!liveMode && (
           <p className="inline-block mt-3 px-3 py-1 rounded-full text-xs glass text-[var(--text-muted)]">
             Test mode — bookings are real API orders but no tickets are issued and no money moves
@@ -492,7 +527,7 @@ export function FlightBooking({
                       {offer.flights[0]?.airline} {offer.flights[0]?.flightNumber} · fare held until {offer.expiresAt.slice(11, 16)} UTC
                     </span>
                     <Button onClick={() => selectOffer(offer)} className="!px-5 !py-2">
-                      Select →
+                      Select
                     </Button>
                   </div>
                 </motion.div>
@@ -541,10 +576,34 @@ export function FlightBooking({
 
             {passengers.map((p, i) => (
               <div key={i} id={`pax-${i}`} className="glass-strong rounded-2xl p-6 mb-4 scroll-mt-24">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)] mb-4">
-                  Passenger {i + 1}
-                  {i === 0 ? " · lead" : ""}
-                </h3>
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <h3 className="font-display text-lg leading-tight">
+                    {i === 0 ? "Lead traveller" : `Traveller ${i + 1}`}
+                  </h3>
+                  {savedPassengers.length > 0 && (
+                    <label className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
+                      <span className="hidden sm:inline">Fill from saved</span>
+                      <select
+                        aria-label={`Fill traveller ${i + 1} from a saved passenger`}
+                        value=""
+                        onChange={(e) => e.target.value && applySaved(i, e.target.value)}
+                        className="rounded-lg bg-[var(--surface-solid)] border border-[var(--border-strong)] px-3 py-1.5 text-sm text-[var(--text)] cursor-pointer"
+                      >
+                        <option value="">Choose…</option>
+                        {savedPassengers.map((sp) => (
+                          <option key={sp.id} value={sp.id}>
+                            {(TITLE_OPTIONS.find((t) => t.value === sp.title)?.label ?? "") +
+                              " " +
+                              sp.givenName +
+                              " " +
+                              sp.familyName +
+                              (sp.isSelf ? " (you)" : "")}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+                </div>
                 <div className="grid sm:grid-cols-3 gap-4 mb-4">
                   <Select label="Title" value={p.title} onChange={(v) => setPassenger(i, "title", v)} options={TITLE_OPTIONS} placeholder="Title" />
                   <FloatingInput id={`given-${i}`} label="First name" value={p.givenName} onChange={(e) => setPassenger(i, "givenName", e.target.value)} />

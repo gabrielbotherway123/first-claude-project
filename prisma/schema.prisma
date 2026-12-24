@@ -32,11 +32,32 @@ model User {
   termsAcceptedAt DateTime? // when the user agreed to the terms
   termsVersion    String? // version of the terms they agreed to
 
-  accounts     Account[]
-  sessions     Session[]
-  trips        Trip[]
-  flightOrders FlightOrder[]
-  hotelOrders  HotelOrder[]
+  accounts        Account[]
+  sessions        Session[]
+  trips           Trip[]
+  flightOrders    FlightOrder[]
+  hotelOrders     HotelOrder[]
+  savedPassengers SavedPassenger[]
+}
+
+// A traveller saved to the user's profile so booking can auto-fill them. The
+// user's own details are the row with isSelf = true (at most one per user);
+// everyone else is a companion they can pick from when booking for more than one.
+model SavedPassenger {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  isSelf     Boolean @default(false)
+  title      String // mr | mrs | ms | miss
+  givenName  String
+  familyName String
+  bornOn     String // YYYY-MM-DD
+  gender     String // m | f
+
+  @@index([userId])
 }
 
 model Account {

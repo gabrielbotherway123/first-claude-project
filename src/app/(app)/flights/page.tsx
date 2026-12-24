@@ -1,4 +1,6 @@
+import { auth } from "@/auth";
 import { getCurrentProfile } from "@/lib/user";
+import { getSavedPassengers } from "@/lib/passengers";
 import { FlightBooking, type FlightsPrefill } from "@/components/flight-booking";
 
 export const metadata = { title: "Book a flight · MoveExec" };
@@ -13,7 +15,11 @@ export default async function FlightsPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const sp = await searchParams;
-  const profile = await getCurrentProfile();
+  const session = await auth();
+  const [profile, savedPassengers] = await Promise.all([
+    getCurrentProfile(),
+    session?.user?.id ? getSavedPassengers(session.user.id) : Promise.resolve([]),
+  ]);
 
   const prefill: FlightsPrefill = {
     origin: first(sp.origin) || "",
@@ -45,6 +51,7 @@ export default async function FlightsPage({
       prefill={prefill}
       hotel={hotel}
       contact={{ name: profile.name, email: profile.email, phone: profile.phone }}
+      savedPassengers={savedPassengers}
     />
   );
 }
