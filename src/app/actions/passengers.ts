@@ -70,7 +70,8 @@ export async function savePassengerAction(
         : await prisma.savedPassenger.create({ data: { ...data, userId, isSelf: true } });
     } else if (input.id) {
       // Scope the update to this user so one person can't edit another's row.
-      await prisma.savedPassenger.updateMany({ where: { id: input.id, userId }, data });
+      const res = await prisma.savedPassenger.updateMany({ where: { id: input.id, userId }, data });
+      if (res.count === 0) return { ok: false, error: "Traveller not found." };
       row = { id: input.id, userId, isSelf: false, ...data } as SavedRow;
     } else {
       row = await prisma.savedPassenger.create({ data: { ...data, userId, isSelf: false } });
