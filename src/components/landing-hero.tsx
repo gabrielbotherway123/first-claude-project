@@ -80,7 +80,7 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
   return (
     <motion.div animate={leaving ? { opacity: 0, y: -14 } : { opacity: 1 }} transition={{ duration: 0.4 }}>
       {/* ── The scene is the structure: photograph, an amber route line, type on top ── */}
-      <section className="relative min-h-[92vh] flex items-center -mt-16 pt-16 overflow-hidden">
+      <section className="relative min-h-screen flex items-center -mt-16 pt-16 overflow-hidden">
         <div className="absolute inset-0 hero-drift" aria-hidden="true">
           <Image
             src="/hero-tokyo.jpg"
