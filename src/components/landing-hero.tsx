@@ -112,10 +112,10 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: leaving ? 0 : 0.08 }}
           className="w-full max-w-3xl"
         >
-          <p className="font-display italic text-white/75 text-[clamp(1rem,1.3vw,1.4rem)] mb-[clamp(0.5rem,1vw,0.9rem)]">
+          <p className="font-display italic text-white/75 text-[clamp(0.95rem,1vw,1.2rem)] mb-[clamp(0.5rem,0.9vw,0.8rem)]">
             {greeting()}{firstName ? `, ${firstName}` : ""}.
           </p>
-          <h1 className="font-display text-white leading-[0.9] text-[clamp(3rem,9vw,9rem)] mb-[clamp(1.6rem,4.5vw,3.25rem)]">
+          <h1 className="font-display text-white leading-[0.92] text-[clamp(2.6rem,6vw,5.25rem)] mb-[clamp(1.5rem,3.5vw,2.75rem)]">
             Where to?
           </h1>
 
@@ -141,11 +141,11 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
             </div>
           </div>
 
-          <div className="mt-[clamp(1.75rem,3.5vw,2.75rem)] flex items-center gap-5">
+          <div className="mt-[clamp(1.5rem,3vw,2.25rem)] flex items-center gap-5">
             <button
               type="button"
               onClick={cont}
-              className="hero-cta rounded-xl text-[#1b1206] h-[clamp(3.1rem,4vw,3.75rem)] px-[clamp(1.75rem,2.6vw,2.6rem)] flex items-center font-semibold text-[clamp(1rem,1.1vw,1.15rem)]"
+              className="hero-cta rounded-xl text-[#1b1206] h-[clamp(2.85rem,3vw,3.25rem)] px-[clamp(1.6rem,2vw,2.2rem)] flex items-center font-semibold text-[clamp(0.95rem,1vw,1.05rem)]"
             >
               Continue
             </button>

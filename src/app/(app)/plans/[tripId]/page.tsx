@@ -147,7 +147,7 @@ export default function PlansPage({ params }: { params: Promise<{ tripId: string
       )}
 
       <div className="text-center mb-10 sm:mb-12">
-        <h1 className="font-display text-[clamp(2.25rem,4vw,4.25rem)] tracking-tight leading-[1.02]">
+        <h1 className="font-display text-[clamp(1.9rem,2.8vw,3rem)] tracking-tight leading-[1.02]">
           Choose your itinerary
         </h1>
         {trip?.airlineNote && (
@@ -177,7 +177,7 @@ export default function PlansPage({ params }: { params: Promise<{ tripId: string
               }`}
             >
               {/* The plan's character is its name — lead with it, not a rank number. */}
-              <h3 className="font-display text-[clamp(1.3rem,1.5vw,1.7rem)] leading-[1.05] mb-3 pr-1">
+              <h3 className="font-display text-[clamp(1.2rem,1.3vw,1.45rem)] leading-[1.05] mb-3 pr-1">
                 {plan.label}
               </h3>
               {outbound && (
@@ -196,7 +196,7 @@ export default function PlansPage({ params }: { params: Promise<{ tripId: string
               )}
 
               <div className="mt-auto pt-4 border-t border-[var(--border)]">
-                <p className="text-[clamp(1.6rem,2.1vw,2.3rem)] font-bold leading-none tracking-tight">
+                <p className="text-[clamp(1.4rem,1.6vw,1.85rem)] font-bold leading-none tracking-tight">
                   {cur} {plan.totalCost.toLocaleString()}
                 </p>
                 <div
@@ -234,12 +234,12 @@ export default function PlansPage({ params }: { params: Promise<{ tripId: string
             {/* One clear header: what it is, why, and the price. */}
             <div className="flex items-start justify-between gap-6 mb-6">
               <div className="min-w-0">
-                <h2 className="font-display text-[clamp(1.6rem,2.4vw,2.4rem)] leading-[1.05]">{selectedPlan.label}</h2>
+                <h2 className="font-display text-[clamp(1.45rem,1.9vw,2rem)] leading-[1.05]">{selectedPlan.label}</h2>
                 <p className="text-[var(--text-muted)] mt-2 max-w-xl">{selectedPlan.justification}</p>
               </div>
               <div className="text-right shrink-0">
                 <p className="text-xs text-[var(--text-dim)]">Total</p>
-                <p className="font-bold text-[clamp(1.6rem,2.4vw,2.4rem)] leading-none tracking-tight">
+                <p className="font-bold text-[clamp(1.45rem,1.9vw,2rem)] leading-none tracking-tight">
                   {cur} {selectedPlan.totalCost.toLocaleString()}
                 </p>
                 {selectedPlan.pricesFetchedAt && (
