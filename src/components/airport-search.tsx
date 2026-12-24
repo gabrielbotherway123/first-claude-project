@@ -103,7 +103,7 @@ export function AirportSearch({
           }}
           onFocus={() => query && setOpen(true)}
           onKeyDown={onKeyDown}
-          placeholder=" "
+          placeholder={placeholder ?? " "}
           className="field-input peer"
           autoComplete="off"
         />

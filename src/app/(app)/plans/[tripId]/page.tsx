@@ -79,7 +79,6 @@ export default function PlansPage({ params }: { params: Promise<{ tripId: string
   const [config, setConfig] = useState<FlightsConfig>({ flightsConfigured: false, flightsLiveMode: false, hotelsConfigured: false });
   const [selected, setSelected] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [booking, setBooking] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -97,25 +96,6 @@ export default function PlansPage({ params }: { params: Promise<{ tripId: string
 
   function choosePlan(id: string) {
     setSelected(id);
-  }
-
-  async function handleBook() {
-    if (!selected) return;
-    setBooking(true);
-    setError("");
-    try {
-      const res = await fetch("/api/bookings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tripId, planId: selected }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Booking failed");
-      router.push(`/booking/${data.bookingId}`);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Booking failed");
-      setBooking(false);
-    }
   }
 
   if (loading) {
@@ -190,42 +170,37 @@ export default function PlansPage({ params }: { params: Promise<{ tripId: string
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.06 }}
               whileHover={{ y: -5 }}
-              className={`group glass-strong rounded-[1.25rem] p-5 sm:p-6 text-left flex flex-col min-h-[clamp(15rem,24vh,19rem)] transition-all ${
-                isSel ? "ring-2 ring-[var(--accent)]" : "ring-1 ring-transparent hover:ring-[var(--border-strong)]"
+              className={`group glass-strong rounded-[1.25rem] p-5 sm:p-6 text-left flex flex-col min-h-[clamp(15.5rem,25vh,20rem)] transition-all ${
+                isSel
+                  ? "ring-2 ring-[var(--accent)] bg-[var(--accent-soft)]"
+                  : "ring-1 ring-transparent hover:ring-[var(--border-strong)]"
               }`}
             >
-              <div className="flex items-center justify-between mb-4">
-                <span
-                  className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-colors ${
-                    isSel ? "accent-gradient text-[var(--accent-contrast)]" : "glass accent-text"
-                  }`}
-                >
-                  {i + 1}
-                </span>
-                {hasBudget && (
-                  <span className={`text-xs font-medium ${overBudget ? "text-[var(--danger)]" : "text-[var(--success)]"}`}>
-                    {overBudget ? "Over budget" : "Within budget"}
-                  </span>
-                )}
-              </div>
-
-              <h3 className="font-semibold text-[1.08rem] mb-2 leading-snug">{plan.label}</h3>
+              {/* The plan's character is its name — lead with it, not a rank number. */}
+              <h3 className="font-display text-[clamp(1.3rem,1.5vw,1.7rem)] leading-[1.05] mb-3 pr-1">
+                {plan.label}
+              </h3>
               {outbound && (
-                <p className="text-xs text-[var(--text-dim)] mb-1.5">
+                <p className="text-[0.8rem] text-[var(--text-muted)] mb-1">
                   {outbound.airline} · {stripCode(outbound.departure.airport)}→{stripCode(outbound.arrival.airport)}
                   {outbound.layovers.length > 0 ? ` · ${outbound.layovers.length} stop` : " · non-stop"}
                 </p>
               )}
-              <p className="text-xs text-[var(--text-dim)] truncate">
+              <p className="text-[0.8rem] text-[var(--text-dim)] truncate">
                 {plan.hotel.stars}-star · {plan.hotel.name}
               </p>
+              {hasBudget && (
+                <p className={`text-xs font-medium mt-1.5 ${overBudget ? "text-[var(--danger)]" : "text-[var(--success)]"}`}>
+                  {overBudget ? "Over budget" : "Within budget"}
+                </p>
+              )}
 
               <div className="mt-auto pt-4 border-t border-[var(--border)]">
-                <p className="text-[clamp(1.5rem,2vw,2.1rem)] font-bold leading-none tracking-tight">
+                <p className="text-[clamp(1.6rem,2.1vw,2.3rem)] font-bold leading-none tracking-tight">
                   {cur} {plan.totalCost.toLocaleString()}
                 </p>
                 <div
-                  className={`mt-3 flex items-center gap-1.5 text-sm font-semibold transition-colors ${
+                  className={`mt-3 inline-flex items-center gap-1.5 text-sm font-semibold transition-colors ${
                     isSel ? "text-[var(--accent)]" : "text-[var(--text-muted)] group-hover:text-[var(--accent)]"
                   }`}
                 >
@@ -237,12 +212,7 @@ export default function PlansPage({ params }: { params: Promise<{ tripId: string
                       Selected
                     </>
                   ) : (
-                    <>
-                      Select
-                      <svg className="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
-                      </svg>
-                    </>
+                    "Select"
                   )}
                 </div>
               </div>
@@ -259,179 +229,109 @@ export default function PlansPage({ params }: { params: Promise<{ tripId: string
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25 }}
-            className="glass-strong rounded-2xl p-6 mb-8"
+            className="glass-strong rounded-2xl p-6 sm:p-8 mb-8"
           >
-            <div className="flex items-start justify-between mb-5 gap-4">
-              <div>
-                <p className="text-xs uppercase tracking-wider text-[var(--accent)]">Selected</p>
-                <h2 className="text-xl font-semibold mt-1">{selectedPlan.label}</h2>
+            {/* One clear header: what it is, why, and the price. */}
+            <div className="flex items-start justify-between gap-6 mb-6">
+              <div className="min-w-0">
+                <h2 className="font-display text-[clamp(1.6rem,2.4vw,2.4rem)] leading-[1.05]">{selectedPlan.label}</h2>
+                <p className="text-[var(--text-muted)] mt-2 max-w-xl">{selectedPlan.justification}</p>
               </div>
-              <div className="text-right">
-                <p className="text-xs text-[var(--text-dim)] uppercase">Total</p>
-                <p className="text-2xl font-bold">{cur} {selectedPlan.totalCost.toLocaleString()}</p>
+              <div className="text-right shrink-0">
+                <p className="text-xs text-[var(--text-dim)]">Total</p>
+                <p className="font-bold text-[clamp(1.6rem,2.4vw,2.4rem)] leading-none tracking-tight">
+                  {cur} {selectedPlan.totalCost.toLocaleString()}
+                </p>
+                {selectedPlan.pricesFetchedAt && (
+                  <p className="text-xs text-[var(--text-dim)] mt-1.5">Updated {fetchedLabel(selectedPlan.pricesFetchedAt)}</p>
+                )}
               </div>
             </div>
-            <p className="text-[var(--text-muted)] italic mb-3">{selectedPlan.justification}</p>
-            {selectedPlan.pricesFetchedAt && (
-              <div className="mb-6 text-xs text-[var(--text-dim)]">
-                Prices updated {fetchedLabel(selectedPlan.pricesFetchedAt)}
-              </div>
-            )}
 
-            <div className="grid md:grid-cols-2 gap-5">
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">Flights</h3>
-                  <span className="text-sm font-semibold">{cur} {selectedPlan.flightCost.toLocaleString()}</span>
+            <div className="grid md:grid-cols-2 gap-x-10 gap-y-6">
+              {/* Flights — one quiet line per leg, no dashed-line clutter. */}
+              <section>
+                <div className="flex items-baseline justify-between pb-2 mb-3 border-b border-[var(--border)]">
+                  <h3 className="font-medium">Flights</h3>
+                  <span className="text-sm text-[var(--text-muted)]">{cur} {selectedPlan.flightCost.toLocaleString()}</span>
                 </div>
                 <div className="space-y-3">
                   {selectedPlan.flights.map((f, fi) => (
-                    <div key={fi} className="glass rounded-xl p-3">
-                      <div className="flex justify-between items-center mb-1">
-                        <span className="text-xs text-[var(--text-dim)] uppercase">{f.isReturn ? "Return" : "Outbound"}</span>
-                        <span className="text-xs font-semibold">{cur} {f.price.toLocaleString()}</span>
+                    <div key={fi}>
+                      <div className="flex items-center justify-between text-xs text-[var(--text-dim)]">
+                        <span>{f.isReturn ? "Return" : "Outbound"}</span>
+                        <span>{f.departure.date}</span>
                       </div>
-                      <p className="font-medium text-sm">{f.airline} {f.flightNumber}</p>
-                      <div className="flex items-center gap-2 mt-1.5 text-sm">
-                        <span className="font-bold">{stripCode(f.departure.airport)}</span>
-                        <span className="text-xs text-[var(--text-dim)]">{f.departure.time}</span>
-                        <span className="flex-1 border-t border-dashed border-[var(--border-strong)]" />
-                        <span className="text-xs text-[var(--text-dim)]">{f.duration}</span>
-                        <span className="flex-1 border-t border-dashed border-[var(--border-strong)]" />
-                        <span className="text-xs text-[var(--text-dim)]">{f.arrival.time}</span>
-                        <span className="font-bold">{stripCode(f.arrival.airport)}</span>
-                      </div>
-                      {f.layovers.length > 0 && (
-                        <p className="text-xs text-[var(--accent)] mt-1">
-                          {f.layovers.length === 1 ? "Connects in " : "Connects via "}
-                          {f.layovers.map((l) => `${stripCode(l.airport)} (${l.duration})`).join(", ")}
-                        </p>
-                      )}
+                      <p className="mt-0.5 text-[0.95rem]">
+                        <span className="font-semibold">{stripCode(f.departure.airport)} {f.departure.time}</span>
+                        <span className="text-[var(--text-dim)]"> → </span>
+                        <span className="font-semibold">{stripCode(f.arrival.airport)} {f.arrival.time}</span>
+                      </p>
+                      <p className="text-xs text-[var(--text-muted)]">
+                        {f.airline} {f.flightNumber} · {f.duration}
+                        {f.layovers.length > 0 ? ` · ${f.layovers.length} stop` : " · non-stop"}
+                      </p>
                     </div>
                   ))}
                 </div>
-              </div>
+              </section>
 
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">Hotel</h3>
-                  <span className="text-sm font-semibold">{cur} {selectedPlan.hotelCost.toLocaleString()}</span>
+              {/* Hotel — name, rating, where, nightly rate. The essentials. */}
+              <section>
+                <div className="flex items-baseline justify-between pb-2 mb-3 border-b border-[var(--border)]">
+                  <h3 className="font-medium">Hotel</h3>
+                  <span className="text-sm text-[var(--text-muted)]">{cur} {selectedPlan.hotelCost.toLocaleString()}</span>
                 </div>
-                <div className="glass rounded-xl p-4">
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <p className="font-semibold">{selectedPlan.hotel.name}</p>
-                      {selectedPlan.hotel.brand && (
-                        <p className="text-xs text-[var(--text-dim)]">{selectedPlan.hotel.brand}</p>
-                      )}
-                    </div>
-                    <div className="text-right shrink-0">
-                      <span className="text-[var(--accent)] text-sm font-semibold block">{selectedPlan.hotel.stars}-star</span>
-                      {selectedPlan.hotel.rating ? (
-                        <span className="text-xs text-[var(--success)]">{selectedPlan.hotel.rating.toFixed(1)}/10</span>
-                      ) : null}
-                    </div>
+                <p className="font-semibold text-[0.95rem]">{selectedPlan.hotel.name}</p>
+                <p className="text-sm text-[var(--text-muted)] mt-0.5">
+                  {selectedPlan.hotel.stars}-star
+                  {selectedPlan.hotel.rating ? ` · ${selectedPlan.hotel.rating.toFixed(1)}/10` : ""} · {selectedPlan.hotel.location}
+                </p>
+                <p className="text-sm text-[var(--text-muted)] mt-1">
+                  {trip?.numberOfNights} nights · {cur} {selectedPlan.hotel.nightlyRate.toLocaleString()}/night
+                </p>
+                <p className="text-xs text-[var(--success)] mt-1.5">{selectedPlan.hotel.cancellationPolicy}</p>
+                {selectedPlan.hotel.amenities.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mt-3">
+                    {selectedPlan.hotel.amenities.slice(0, 5).map((a) => (
+                      <span key={a} className="px-2 py-0.5 rounded-full text-xs glass text-[var(--text-muted)]">{a}</span>
+                    ))}
                   </div>
-                  <p className="text-sm text-[var(--text-muted)] mt-1 mb-3">{selectedPlan.hotel.location}</p>
-                  <div className="grid grid-cols-2 gap-2 text-xs text-[var(--text-muted)] mb-3">
-                    <div><span className="text-[var(--text-dim)]">Check-in</span> {selectedPlan.hotel.checkIn}</div>
-                    <div><span className="text-[var(--text-dim)]">Check-out</span> {selectedPlan.hotel.checkOut}</div>
-                    <div><span className="text-[var(--text-dim)]">Per night</span> {cur} {selectedPlan.hotel.nightlyRate.toLocaleString()}</div>
-                    {selectedPlan.hotel.loyaltyProgram && (
-                      <div><span className="text-[var(--text-dim)]">Loyalty</span> {selectedPlan.hotel.loyaltyProgram}</div>
-                    )}
-                  </div>
-                  <p className="text-xs text-[var(--success)]">{selectedPlan.hotel.cancellationPolicy}</p>
-                  {selectedPlan.hotel.amenities.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 mt-3">
-                      {selectedPlan.hotel.amenities.map((a) => (
-                        <span key={a} className="px-2 py-0.5 rounded-full text-xs glass text-[var(--text-muted)]">{a}</span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
+                )}
+              </section>
             </div>
 
-            {/* Ground transfer */}
+            {/* Transfer — a single line. */}
             {selectedPlan.transfer && (
-              <div className="mt-5">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">Airport transfer</h3>
-                  <span className="text-sm font-semibold">{cur} {selectedPlan.transferCost.toLocaleString()}</span>
-                </div>
-                <div className="glass rounded-xl p-4 flex items-center justify-between gap-4">
-                  <div>
-                    <p className="font-medium text-sm">
-                      {selectedPlan.transfer.provider} · {selectedPlan.transfer.product}
-                    </p>
-                    <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                      {selectedPlan.transfer.from} → {selectedPlan.transfer.to}
-                    </p>
-                    {selectedPlan.transfer.note && (
-                      <p className="text-xs text-[var(--text-dim)] mt-1">{selectedPlan.transfer.note}</p>
-                    )}
-                  </div>
-                </div>
+              <div className="flex items-center justify-between gap-4 mt-6 pt-4 border-t border-[var(--border)] text-sm">
+                <span className="text-[var(--text-muted)] min-w-0">
+                  <span className="text-[var(--text-dim)]">Airport transfer</span> · {selectedPlan.transfer.provider} · {stripCode(selectedPlan.transfer.from)} → {stripCode(selectedPlan.transfer.to)}
+                </span>
+                <span className="text-[var(--text-muted)] shrink-0">{cur} {selectedPlan.transferCost.toLocaleString()}</span>
               </div>
             )}
 
-            {/* Itemised totals */}
-            <div className="mt-5 glass rounded-xl p-4 flex flex-wrap items-end justify-between gap-4">
-              <div className="flex gap-6 text-sm">
-                <div>
-                  <span className="block text-xs text-[var(--text-dim)] uppercase">Flights</span>
-                  <span className="font-semibold">{cur} {selectedPlan.flightCost.toLocaleString()}</span>
-                </div>
-                <div>
-                  <span className="block text-xs text-[var(--text-dim)] uppercase">Hotel</span>
-                  <span className="font-semibold">{cur} {selectedPlan.hotelCost.toLocaleString()}</span>
-                </div>
-                <div>
-                  <span className="block text-xs text-[var(--text-dim)] uppercase">Transfer</span>
-                  <span className="font-semibold">{cur} {selectedPlan.transferCost.toLocaleString()}</span>
-                </div>
-              </div>
-              <div className="text-right">
-                <span className="block text-xs text-[var(--text-dim)] uppercase">Total</span>
-                <span className="font-bold text-xl text-[var(--accent)]">{cur} {selectedPlan.totalCost.toLocaleString()}</span>
-              </div>
-            </div>
-
-            {/* One press books the flight + hotel together through MoveExec/Duffel. */}
+            {/* One action — books flight + hotel together through Duffel. */}
             {trip && config.flightsConfigured && (
-              <div className="mt-6">
-                <Button onClick={() => router.push(bookNowUrl(trip))} className="w-full !py-4 text-base">
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+                <p className="text-sm text-[var(--text-dim)] max-w-sm">
+                  Confirm your details once — we book flight and hotel together and add the trip to your calendar.
+                </p>
+                <Button onClick={() => router.push(bookNowUrl(trip))} className="!px-8 !py-4 text-base">
                   Book now — flights &amp; hotel
                 </Button>
-                <p className="text-center text-xs text-[var(--text-dim)] mt-2">
-                  Confirm your details once; MoveExec books both and adds the trip to your Google Calendar.
-                </p>
               </div>
             )}
-
           </motion.div>
         )}
       </AnimatePresence>
 
-      {error && (
-        <div className="rounded-xl bg-[var(--danger)]/10 border border-[var(--danger)]/30 px-4 py-3 text-sm text-[var(--danger)] mb-4">
-          {error}
-        </div>
-      )}
-
       <div className="flex items-center justify-between gap-4">
-        <button onClick={() => router.push("/plan")} className="text-sm text-[var(--text-muted)] hover:text-[var(--text)]">
+        <button onClick={() => router.push("/plan")} className="text-sm text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">
           ← Modify requirements
         </button>
-        <Button onClick={handleBook} loading={booking} disabled={!selected} variant="outline">
-          {selected ? "Confirm itinerary & hotel →" : "Select an itinerary"}
-        </Button>
+        <p className="text-xs text-[var(--text-dim)]">Prices are estimates and may change at checkout.</p>
       </div>
-
-      <p className="text-center text-xs text-[var(--text-dim)] mt-5">
-        Prices are estimates and may change at checkout.
-      </p>
     </div>
   );
 }

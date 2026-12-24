@@ -117,6 +117,7 @@ export function FlightBooking({
   const [booking, setBooking] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const errorRef = useRef<HTMLDivElement>(null);
 
   const today = new Date().toISOString().slice(0, 10);
 
@@ -205,28 +206,41 @@ export function FlightBooking({
     setPassengers((prev) => prev.map((p, idx) => (idx === i ? { ...p, [key]: value } : p)));
   }
 
-  function validatePassengers(): string | null {
+  function validatePassengers(): { message: string; focusId: string } | null {
     for (let i = 0; i < passengers.length; i++) {
       const p = passengers[i];
       const who = passengers.length > 1 ? `Passenger ${i + 1}: ` : "";
-      if (!p.title) return `${who}select a title.`;
-      if (!p.givenName.trim()) return `${who}first name is required.`;
-      if (!p.familyName.trim()) return `${who}last name is required.`;
-      if (!p.bornOn) return `${who}date of birth is required.`;
-      if (p.bornOn >= today) return `${who}date of birth must be in the past.`;
-      if (!p.gender) return `${who}select a gender (as shown on the travel document).`;
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) return `${who}enter a valid email.`;
+      if (!p.title) return { message: `${who}select a title.`, focusId: `pax-${i}` };
+      if (!p.givenName.trim()) return { message: `${who}first name is required.`, focusId: `given-${i}` };
+      if (!p.familyName.trim()) return { message: `${who}last name is required.`, focusId: `family-${i}` };
+      if (!p.bornOn) return { message: `${who}date of birth is required.`, focusId: `dob-${i}` };
+      if (p.bornOn >= today) return { message: `${who}date of birth must be in the past.`, focusId: `dob-${i}` };
+      if (!p.gender) return { message: `${who}select a gender (as shown on the travel document).`, focusId: `pax-${i}` };
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) return { message: `${who}enter a valid email.`, focusId: `email-${i}` };
       const phone = p.phoneNumber.replace(/[\s()-]/g, "");
-      if (!/^\+[1-9]\d{6,14}$/.test(phone)) return `${who}phone must be international format, e.g. +447700900123.`;
+      if (!/^\+[1-9]\d{6,14}$/.test(phone)) {
+        return { message: `${who}phone must be international format, e.g. +447700900123.`, focusId: `phone-${i}` };
+      }
     }
     return null;
+  }
+
+  // Bring a validation error into view and focus the offending field, so an error
+  // can never land above where the traveller has scrolled.
+  function revealError(message: string, focusId?: string) {
+    setError(message);
+    requestAnimationFrame(() => {
+      const el = focusId ? document.getElementById(focusId) : null;
+      (el ?? errorRef.current)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (el && typeof (el as HTMLElement).focus === "function") (el as HTMLElement).focus();
+    });
   }
 
   async function book() {
     if (!selected) return;
     const invalid = validatePassengers();
     if (invalid) {
-      setError(invalid);
+      revealError(invalid.message, invalid.focusId);
       return;
     }
     setError("");
@@ -408,8 +422,16 @@ export function FlightBooking({
       )}
 
       {error && (
-        <div className="rounded-xl bg-[var(--danger)]/10 border border-[var(--danger)]/30 px-4 py-3 text-sm text-[var(--danger)] mb-4">
-          {error}
+        <div
+          ref={errorRef}
+          role="alert"
+          className="sticky top-24 z-30 scroll-mt-24 rounded-xl bg-[var(--surface-solid)] border border-[var(--danger)]/50 px-4 py-3 text-sm text-[var(--danger)] mb-4 shadow-[0_12px_30px_-12px_rgba(0,0,0,0.5)] flex items-start gap-2"
+        >
+          <svg className="w-4 h-4 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+            <circle cx="12" cy="12" r="9" />
+            <path strokeLinecap="round" d="M12 8v5M12 16.5v.5" />
+          </svg>
+          <span>{error}</span>
         </div>
       )}
       {notice && (
@@ -518,7 +540,7 @@ export function FlightBooking({
             </div>
 
             {passengers.map((p, i) => (
-              <div key={i} className="glass-strong rounded-2xl p-6 mb-4">
+              <div key={i} id={`pax-${i}`} className="glass-strong rounded-2xl p-6 mb-4 scroll-mt-24">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)] mb-4">
                   Passenger {i + 1}
                   {i === 0 ? " · lead" : ""}

@@ -22,9 +22,9 @@ function greeting(): string {
 }
 
 /**
- * SCREEN 1 — the welcome. A full-viewport cinematic scene asking only two things:
- * where they're going and how long. One amber action, embedded in the photo,
- * continues to the details screen.
+ * SCREEN 1 — the welcome. The question and its two answers are written straight
+ * onto a full-bleed photograph as one continuous block: no cards, no boxes. The
+ * fields sit mid-screen so the airport list and calendar open into clear space.
  */
 export function LandingHero({ profile }: { profile: UserProfile }) {
   const router = useRouter();
@@ -38,7 +38,6 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
   const hydrated = useRef(false);
   const firstName = profile.name?.trim().split(" ")[0] || "";
 
-  // Restore an in-progress selection (session only).
   useEffect(() => {
     try {
       const raw = sessionStorage.getItem(DRAFT_KEY);
@@ -64,7 +63,7 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
   }, [destination, from, to]);
 
   function cont() {
-    if (!extractIata(destination)) return setError("Choose a destination from the suggestions.");
+    if (!extractIata(destination)) return setError("Pick a destination from the list.");
     if (!from || !to) return setError("Choose your dates.");
     setError("");
     setLeaving(true);
@@ -74,7 +73,7 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
 
   return (
     <div className="relative">
-      {/* ── Full-bleed cinematic photograph + gradient + vignette ── */}
+      {/* ── Full-bleed cinematic photograph + legibility scrim ── */}
       <div className="fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
         <div className="absolute inset-0 hero-drift">
           <Image
@@ -88,82 +87,81 @@ export function LandingHero({ profile }: { profile: UserProfile }) {
             className="object-cover object-center"
           />
         </div>
+        {/* Darken left + bottom where the text lives, leave the skyline breathing. */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to top, rgba(6,18,22,0.96) 0%, rgba(7,20,24,0.72) 32%, rgba(9,24,29,0.3) 62%, rgba(9,24,29,0.08) 100%)",
+              "linear-gradient(105deg, rgba(5,15,18,0.86) 0%, rgba(6,18,22,0.6) 38%, rgba(8,22,26,0.18) 70%, rgba(8,22,26,0.05) 100%)",
           }}
         />
         <div
           className="absolute inset-0"
-          style={{ background: "radial-gradient(130% 95% at 10% 100%, rgba(4,13,16,0.6) 0%, transparent 56%)" }}
+          style={{
+            background:
+              "linear-gradient(to top, rgba(5,15,18,0.8) 0%, rgba(6,18,22,0.2) 34%, transparent 60%)",
+          }}
         />
       </div>
 
-      {/* ── Welcome — fills the viewport top-to-bottom ── */}
-      <section className="relative z-10 -mt-[4.75rem] min-h-[100svh] flex flex-col px-5 sm:px-10 lg:px-16 pt-[4.75rem] pb-[6vh]">
-        {/* Upper zone: the giant headline grows to fill the space the nav left. */}
+      {/* ── Welcome — one block, centred so the pickers open below ── */}
+      <section className="relative z-10 -mt-[4.75rem] min-h-[100svh] flex flex-col justify-center px-5 sm:px-10 lg:px-16 pt-[4.75rem] pb-[6vh]">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={leaving ? { opacity: 0, y: -16 } : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1], delay: leaving ? 0 : 0.1 }}
-          className="flex-1 flex flex-col justify-center"
-        >
-          <p className="text-[clamp(0.7rem,0.9vw,0.95rem)] uppercase tracking-[0.32em] text-white/55 mb-[clamp(0.75rem,1.6vw,1.6rem)]">
-            {greeting()}{firstName ? `, ${firstName}` : ""}
-          </p>
-          <h1 className="font-display text-white leading-[0.9] text-[clamp(3.25rem,11vw,11rem)] max-w-[14ch]">
-            Where to?
-          </h1>
-        </motion.div>
-
-        {/* Lower zone: the two inputs + one embedded action. */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={leaving ? { opacity: 0, y: -10 } : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1], delay: leaving ? 0 : 0.28 }}
+          initial={{ opacity: 0, y: 22 }}
+          animate={leaving ? { opacity: 0, y: -14 } : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: leaving ? 0 : 0.08 }}
           className="w-full max-w-3xl"
         >
-          <div className="hero-search rounded-[1.4rem] p-2 flex flex-col sm:flex-row sm:items-center bg-[rgba(7,19,23,0.52)] backdrop-blur-2xl border border-white/12 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
+          <p className="font-display italic text-white/75 text-[clamp(1rem,1.3vw,1.4rem)] mb-[clamp(0.5rem,1vw,0.9rem)]">
+            {greeting()}{firstName ? `, ${firstName}` : ""}.
+          </p>
+          <h1 className="font-display text-white leading-[0.9] text-[clamp(3rem,9vw,9rem)] mb-[clamp(1.6rem,4.5vw,3.25rem)]">
+            Where to?
+          </h1>
+
+          <div className="hero-ask flex flex-col sm:flex-row sm:items-end gap-7 sm:gap-10 max-w-2xl">
             <div className="flex-1 min-w-0">
-              <AirportSearch label="Where to" value={destination} onChange={setDestination} />
+              <AirportSearch
+                label="Where to"
+                placeholder="Your destination"
+                value={destination}
+                onChange={setDestination}
+              />
             </div>
-            <div className="flex-1 min-w-0 border-t sm:border-t-0 sm:border-l border-white/10">
+            <div className="flex-1 min-w-0">
               <DateRangePicker
                 from={from}
                 to={to}
+                placeholder="Your dates"
                 onChange={(f, t) => {
                   setFrom(f);
                   setTo(t);
                 }}
               />
             </div>
+          </div>
+
+          <div className="mt-[clamp(1.75rem,3.5vw,2.75rem)] flex items-center gap-5">
             <button
               type="button"
               onClick={cont}
-              aria-label="Continue"
-              className="hero-cta shrink-0 m-2 sm:m-1.5 rounded-xl text-[#1b1206] h-[3.4rem] px-7 flex items-center justify-center gap-2 font-semibold text-[1.02rem]"
+              className="hero-cta rounded-xl text-[#1b1206] h-[clamp(3.1rem,4vw,3.75rem)] px-[clamp(1.75rem,2.6vw,2.6rem)] flex items-center font-semibold text-[clamp(1rem,1.1vw,1.15rem)]"
             >
-              <span>Continue</span>
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
+              Continue
             </button>
+            <AnimatePresence>
+              {error && (
+                <motion.p
+                  initial={{ opacity: 0, x: -6 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="text-[0.95rem] text-[#f3b0a0]"
+                >
+                  {error}
+                </motion.p>
+              )}
+            </AnimatePresence>
           </div>
-
-          <AnimatePresence>
-            {error && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="text-sm text-[#f3b0a0] mt-4"
-              >
-                {error}
-              </motion.p>
-            )}
-          </AnimatePresence>
         </motion.div>
       </section>
     </div>

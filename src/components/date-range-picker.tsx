@@ -41,10 +41,12 @@ export function DateRangePicker({
   from,
   to,
   onChange,
+  placeholder,
 }: {
   from: string;
   to: string;
   onChange: (from: string, to: string) => void;
+  placeholder?: string;
 }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -105,7 +107,9 @@ export function DateRangePicker({
         className="field-input peer text-left flex items-center justify-between w-full"
         style={{ paddingTop: "1.45rem", paddingBottom: "0.5rem" }}
       >
-        <span className={label ? "" : "text-transparent"}>{label || "."}</span>
+        <span className={label ? "" : placeholder ? "opacity-55" : "text-transparent"}>
+          {label || placeholder || "."}
+        </span>
         <span className="flex items-center gap-2 text-[var(--text-dim)] shrink-0">
           {nights !== null && (
             <span className="text-xs text-[var(--accent)]">{nights} {nights === 1 ? "night" : "nights"}</span>
